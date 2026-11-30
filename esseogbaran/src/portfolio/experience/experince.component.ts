@@ -23,7 +23,7 @@ export class ExperienceSectionComponent {
     {
       role: 'Senior Software Engineer – Investments Mega Journey',
       company: 'Royal Bank of Canada',
-      duration: 'January 2026 – Present',
+      duration: 'January 2026 – November 2026',
       description: [
         'Lead front-end and platform development for the Investments Mega Journey, delivering Angular and React customer journeys and Java/Spring Boot REST APIs for business-critical investment experiences.',
         'Co-led backend and platform development, designing and deploying contract-first Java/Spring Boot REST APIs for RRSP/TFSA tax-savings calculations and returning-user state determination.',

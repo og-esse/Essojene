@@ -20,9 +20,9 @@ import { Component } from '@angular/core';
 export class ExperienceSectionComponent {
   experiences = [
     {
-      role: 'Senior Frontend Developer – Investments Mega Journey',
+      role: 'Senior Software Engineer – Investments Mega Journey',
       company: 'Royal Bank of Canada',
-      duration: 'January 2026 – Present',
+      duration: 'January 2026 – November 2026',
       description: [
         'Operating as the primary frontend owner for RBC’s Investments Mega Journey, independently leading feature delivery, technical decisions, and modernization initiatives across multiple product streams.',
         'Architecting a scalable Angular 20 + NGRX platform with resilient state management, accessible UI foundations, and future-proofed module boundaries for long-term growth.',
