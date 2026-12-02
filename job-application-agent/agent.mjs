@@ -13,7 +13,7 @@ import { advertisedSalary, assess, fetchBoard, hasAiInstructions, httpsUrl, jobA
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const store = resolve(process.env.JOB_AGENT_DIR || join(here, '.applications'));
-const masterCV = join(here, 'Esse_Ogbaran_Master_CV.docx');
+const masterCV = join(here, 'Esse_Ogbaran_Master_CV_Updated.docx');
 const statuses = ['shortlisted', 'applied', 'interview', 'offer', 'rejected', 'skipped', 'failed'];
 const help = `Job application agent
 
@@ -22,7 +22,8 @@ const help = `Job application agent
   list                                  Show saved jobs and their status
   import --title TITLE --company NAME --url URL --description FILE [--location LOCATION] [--apply-url URL]
   draft JOB_ID [--ai]                    Save resume bullets and a cover letter
-  cv JOB_ID [--master FILE]               Tailor an editable Word CV and verify its PDF is at most two pages
+  refresh-cvs                            Regenerate pending tailored CVs and their review packets
+  cv JOB_ID [--master FILE]               Tailor Word/PDF CVs, prioritising one readable page
   apply JOB_ID [JOB_ID ...]               Submit reviewed Greenhouse applications or show manual apply links
   daily [--limit 15] [--master FILE] [--submit] [--ai]
                                          Find roles, tailor CVs, and save the daily report
@@ -380,8 +381,8 @@ async function validCV(job, cv, requireReview = true) {
 
 async function makeCV(job, profile, source = masterCV) {
   const master = await optional(() => readFile(source));
-  if (!master) throw new Error('Add Esse_Ogbaran_Master_CV.docx or specify --master with the path to your verified Word CV.');
-  const generators = await Promise.all(['cv.mjs', 'cv-analysis.mjs', 'cv_editor.py', 'tailor-cv.py', 'render-pdf.js'].map(file => readFile(join(here, file))));
+  if (!master) throw new Error('Add Esse_Ogbaran_Master_CV_Updated.docx or specify --master with the path to your verified Word CV.');
+  const generators = await Promise.all(['cv.mjs', 'cv-analysis.mjs', 'cv_editor.py', 'tailor-cv.py', 'render-pdf.js', 'Esse Ogbaran - Design Systems Practice CV Revised.docx'].map(file => readFile(join(here, file))));
   const hash = createHash('sha256').update(master);
   for (const generator of generators) hash.update(generator);
   const fingerprint = hash.update(postingHash(job)).update(JSON.stringify([profile.name, profile.rightToWork, profile.search.skills])).digest('hex');
@@ -554,7 +555,7 @@ async function daily(profile, values, limit) {
   const pending = rank([...candidates.values()]).filter(item => item.status === 'shortlisted' && !item.attempted && suitable(item.job, profile));
   const queued = [];
   if (!await optional(() => stat(source))) {
-    issues.push('The verified master Word CV is missing. Add Esse_Ogbaran_Master_CV.docx or use --master.');
+    issues.push('The verified master Word CV is missing. Add Esse_Ogbaran_Master_CV_Updated.docx or use --master.');
   } else {
     const ai = await aiOptions(values.ai).catch(error => { issues.push(error.message); return undefined; });
     const localApplicant = await optional(() => readJson(values.applicant ?? join(here, 'applicant.local.json'))).catch(error => {
@@ -672,7 +673,7 @@ async function main() {
     scan: [], run: ['limit', 'ai'], list: [], import: ['title', 'company', 'url', 'description', 'location', 'apply-url', 'posted-at', 'salary', 'arrangement'],
     draft: ['ai', 'master'], apply: ['applicant', 'cover-letter', 'auto'], status: [], cv: ['master'],
     tracker: [], annotate: ['notes', 'recruiter', 'follow-up'], daily: ['master', 'limit', 'submit', 'ai', 'applicant'],
-    dashboard: [], discover: [], review: ['applicant'], approve: [], answers: [], answer: [], 'answer-question': [], sources: [],
+    dashboard: [], discover: [], 'refresh-cvs': ['master'], review: ['applicant'], approve: [], answers: [], answer: [], 'answer-question': [], sources: [],
   };
   if (!Object.hasOwn(commandOptions, command)) throw new Error(`Unknown command ${command}. Run --help for usage.`);
   const options = Object.fromEntries(['profile', ...commandOptions[command]].map(key =>
@@ -698,6 +699,33 @@ async function main() {
       const job = await savedJob(id);
       const cv = await optional(() => readJson(jobPath(id, 'cv.json')));
       await saveDraft(job, profile, await aiOptions(values.ai), cv && await validCV(job, cv) ? cvDraftFile(job, cv) : undefined);
+      break;
+    }
+    case 'refresh-cvs': {
+      const profile = await loadProfile(values.profile);
+      const [applicant, standing] = await Promise.all([
+        optional(() => readJson(join(here, 'applicant.local.json'))), standingAnswers(),
+      ]);
+      let refreshed = 0;
+      const failures = [];
+      for (const job of await savedJobs()) {
+        const state = await applicationState(job);
+        const oldCV = await optional(() => readJson(jobPath(job.id, 'cv.json')));
+        if (!oldCV || state.status !== 'shortlisted' || state.attempted || !assess(job, profile.search).eligible) continue;
+        try {
+          const cv = await makeCV(job, profile, values.master);
+          refreshed++;
+          console.log(job.company + ' · ' + job.title + ' · ' + cv.pages + ' page(s)');
+          try { await prepareReview(job, cv, applicant, standing); }
+          catch (error) { await flagInput(job, [error.message]); failures.push(job.id + ': ' + error.message); }
+        } catch (error) {
+          failures.push(job.id + ': ' + error.message);
+          await flagInput(job, [error.message]);
+        }
+      }
+      await writeReviewQueue(profile);
+      await save('reports', 'cv-refresh.json', JSON.stringify({ refreshed, failures, completedAt: new Date().toISOString() }, null, 2));
+      console.log(JSON.stringify({ refreshed, failures }, null, 2));
       break;
     }
     case 'cv': {

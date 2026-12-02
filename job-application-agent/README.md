@@ -137,7 +137,7 @@ Verification covered strict location cases, canonical ATS identities, simultaneo
 Start the private review interface with Node.
 
 ```sh
-node job-application-agent/review-server.mjs
+npm --prefix job-application-agent run review
 ```
 
 Open http://127.0.0.1:4317. The interface lists current London or UK-remote jobs and the latest live batch. It previews PDFs, shows source-to-tailored changes, prepared and standing answers, questions and employer links. Recipient approval, skip and exact-question editing use the existing locked CLI. Approval does not submit an application. Use the existing apply command to send a supported application after completing its review.
@@ -151,3 +151,27 @@ Greenhouse submission support is retained. Lever adds live form inspection, cont
 Final CV generation now renders PNG previews, checks PDF text bounds, flags almost-empty pages, preserves short bullet groups, verifies email contact and checks hyperlink HTTP status where accessible. Word content is rendered through LibreOffice into the final PDF. Both file hashes are checked before sending. Visual checks cannot establish perfect layout for every document. The Synthesia sample was visually inspected and corrected. Full automated indentation and bold-consistency judgement remains incomplete.
 
 The latest live batch is recorded in .applications/live-batch.json. Ten Word/PDF pairs passed two-page and rendered text-bounds checks. Their employer forms still have questions or handoff steps. No submission was confirmed during this upgrade.
+
+The React and TypeScript review interface includes actual stage counts, bulk recipient review, PDF preview, question editing and submission of approved supported Greenhouse applications. Submission runs asynchronously through the existing CLI. The UI counts only recorded employer confirmations as submitted. Lever and other unsupported dashboard submissions use the employer-form handoff or existing interactive CLI.
+
+
+## Concise application CVs
+
+CV generation now starts with a clean outline using evidence from the master. One page is the default. It retains two RBC roles, approximately five and three selected bullets, three short skill categories and the degree. Founder work and projects are conditional on role relevance. Employment dates, linked contact information, font sizes and margins come from the original Word template. Page numbers and RBC project subheadings are removed.
+
+If the initial output needs another page, the generator removes lower-ranked content and renders it again. It permits a second page only after reduction when relevant founder or technical-project evidence remains. Each private CV review records the selected source statements and content decisions.
+
+Run the following to regenerate existing pending application CVs and refresh their review packets. It continues after individual failures and records the result under .applications/reports/cv-refresh.json.
+
+```sh
+node job-application-agent/agent.mjs refresh-cvs
+```
+
+Existing recipient approvals apply to their original CV and answers. A refreshed application requires review of the new files before submission.
+
+
+## Formatting reference
+
+Career facts come from Esse_Ogbaran_Master_CV.docx. The document Esse Ogbaran - Design Systems Practice CV Revised.docx supplies the fixed presentation. Generated copies retain its package styles, fonts, section borders, paragraph spacing, numbering, page settings, contact header and hyperlinks. Only the selected career content and its emphasis are changed. The formatting reference is private and ignored by Git. Its bytes are part of the generation fingerprint so saved edits produce new application versions.
+
+CV rendering now measures page content height within the template's usable area. It starts with the strongest relevant evidence and restores further ranked accomplishments and skills while substantial whitespace remains, targeting approximately 85–90% utilisation. Each candidate is rendered again, with the previous one-page version retained if the next selection overflows. Iterations are recorded in cv-review.json. The template's redundant name-header line breaks are reduced, date tabs are aligned to the usable right edge, and skill category labels have colons. Font sizes and paragraph spacing are preserved.

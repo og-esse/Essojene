@@ -31,15 +31,6 @@ def source_texts(paragraphs):
     return [paragraph_text(paragraph).strip() for paragraph in paragraphs]
 
 
-def reorder(group, terms):
-    ordered = sorted(group, key=lambda paragraph: -matches(paragraph_text(paragraph), terms))
-    markers = [node.ownerDocument.createComment('cv') for node in group]
-    for node, marker in zip(group, markers):
-        node.parentNode.replaceChild(marker, node)
-    for node, marker in zip(ordered, markers):
-        marker.parentNode.replaceChild(node, marker)
-
-
 def is_bullet(paragraph, bullet_ids):
     styles = elements(paragraph, 'pStyle')
     style = styles[0].getAttributeNS(WORD, 'val') if styles else ''
@@ -71,25 +62,6 @@ def add_paragraph(doc, before, text, bold=False):
     run.appendChild(value)
     paragraph.appendChild(run)
     before.parentNode.insertBefore(paragraph, before)
-
-
-def reorder_skills(paragraph, terms):
-    nodes = elements(paragraph, 't')
-    if len(nodes) == 2 and nodes[0].firstChild.data.endswith(':'):
-        nodes = nodes[1:]
-    if len(nodes) != 1 or len(nodes[0].childNodes) != 1:
-        return
-    value = nodes[0].firstChild
-    leading = value.data[:len(value.data) - len(value.data.lstrip())]
-    text = value.data.strip()
-    period = '.' if text.endswith('.') else ''
-    if period:
-        text = text[:-1]
-    heading, separator, details = text.partition(': ')
-    parts = re.split(r',\s+(?![^()]*\))', details if separator else text)
-    prefix = heading + separator if separator else ''
-    if len(parts) > 1:
-        value.data = leading + prefix + ', '.join(sorted(parts, key=lambda part: -matches(part, terms))) + period
 
 
 def heading_level(paragraph):
@@ -148,7 +120,7 @@ def rewrite_summary(paragraph, settings, full_text, evidence, terms):
         'design': ('frontend engineering and design systems', 'React, Angular and Storybook', 'reusable components, accessibility and consistent theming'),
         'fullstack': ('frontend and full-stack engineering', 'TypeScript, Java and Spring Boot', 'customer-facing applications, API integrations and backend services'),
         'backend': ('backend and full-stack engineering', 'Java, Spring Boot and Node.js', 'service integrations and resilience'),
-        'ai': ('frontend and full-stack engineering', 'AI-assisted engineering', 'workflow automation and delivery of customer-facing applications'),
+        'ai': ('AI software engineering', 'Python, FastAPI and MCP', 'model serving and workflow automation'),
         'frontend': ('frontend engineering', 'React, Angular and TypeScript', 'accessible applications, reusable architecture and automated testing'),
     }
     if not all(term in full_text.casefold() for term in ['senior software engineer', 'frontend', 'accessible']):
@@ -174,9 +146,12 @@ def rewrite_summary(paragraph, settings, full_text, evidence, terms):
     candidates = [(matches(item, terms) + (8 if settings.get('theme') == 'internal tools' and trigger == '40 engineers' else 0), summary)
                   for item in evidence for trigger, summary in examples if trigger in item]
     achievement = max(candidates, default=(0, ''), key=lambda candidate: candidate[0])[1]
-    write_runs(paragraph, [('Senior Software Engineer', True),
-        (f' specialising in {specialism}, with experience in ', False), (stack, True),
-        (f' and a focus on {delivery}. ', False), *emphasise(achievement, terms)])
+    identity = {'react': 'Frontend engineer', 'angular': 'Angular engineer', 'design': 'Design systems engineer',
+                'backend': 'Backend engineer', 'fullstack': 'Full-stack engineer', 'ai': 'Software engineer',
+                'frontend': 'Frontend engineer'}[focus]
+    write_runs(paragraph, [(identity, True), (' with experience in ', False), (stack, True),
+                           ('. ', False), *emphasise(achievement, terms)])
+
 
 
 def heading_marker(paragraph):
@@ -194,79 +169,214 @@ def heading_marker(paragraph):
     return ''
 
 
-def choose_content(paragraphs, bullet_ids, terms, compact):
-    buckets = {}
+def select_distinct(records, count, terms):
+    ranked = sorted(records, key=lambda item: -(matches(item['text'], terms) +
+                    matches(item['context'], terms) * 0.25 +
+                    (0.8 if re.search(r'\d+(?:%|[KM]\+)|ahead of schedule', item['text']) else 0)))
+    selected = []
+    for item in ranked:
+        if matches(item['text'], terms) + matches(item['context'], terms) == 0:
+            continue
+        words = set(search_text(item['text']).split())
+        if any(len(words & set(search_text(existing['text']).split())) /
+               max(1, len(words | set(search_text(existing['text']).split()))) > 0.6 for existing in selected):
+            continue
+        selected.append(item)
+        if len(selected) == count:
+            break
+    return selected
+
+
+def clean_paragraph(paragraph):
+    for tag in ['pageBreakBefore', 'lastRenderedPageBreak', 'keepNext']:
+        for item in elements(paragraph, tag):
+            item.parentNode.removeChild(item)
+    for item in elements(paragraph, 'br'):
+        if item.getAttributeNS(WORD, 'type') == 'page':
+            item.parentNode.removeChild(item)
+
+
+def build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms):
+    headings = {}
+    employment = {}
+    skills = []
+    projects = {}
+    degree = None
     section = ''
-    group = None
+    owner = None
+    context = ''
+    summary = None
     for paragraph in paragraphs:
+        text = paragraph_text(paragraph).strip()
         level = heading_level(paragraph)
         if level == 1:
             section = heading_marker(paragraph)
-            group = None
+            if section:
+                headings.setdefault(section, paragraph)
+            if text.casefold().startswith('professional summary') or text.casefold() in {'summary', 'profile'}:
+                section = 'summary'
+                headings['summary'] = paragraph
             continue
-        if level in {2, 3}:
-            group = paragraph
-        if section in {'experience', 'skills', 'education', 'product', 'projects'} and is_bullet(paragraph, bullet_ids):
-            buckets.setdefault((section, group), []).append(paragraph)
-    bounds = {'skills': (5, 3, 3), 'experience': (14, 11, 8), 'education': (2, 1, 0),
-              'product': (3, 2, 1), 'projects': (3, 2, 0)}
-    for section, options in bounds.items():
-        entries = [(heading, bullet) for (category, heading), bullets in buckets.items() if category == section for bullet in bullets]
-        if not entries:
-            continue
-        ordered = sorted(entries, key=lambda pair: -(matches(paragraph_text(pair[1]), terms) +
-                         (0.7 if re.search(r'\d+%|\d+[KM]?\+', paragraph_text(pair[1])) else 0) +
-                         (matches(paragraph_text(pair[0]), terms) * 0.35 if pair[0] else 0)))
-        selected = []
-        if section == 'experience':
-            leaders = []
-            for heading, bullet in ordered:
-                if heading and heading not in leaders and len(leaders) < 3:
-                    leaders.append(heading)
-                    selected.append(bullet)
-        selected.extend(bullet for _, bullet in ordered if bullet not in selected)
-        kept = set(selected[:options[compact]])
-        for _, bullet in entries:
-            if bullet not in kept:
-                bullet.parentNode.removeChild(bullet)
+        if section == 'summary' and text and summary is None:
+            summary = paragraph
+        if section == 'skills' and is_bullet(paragraph, bullet_ids):
+            skills.append(paragraph)
+        if section == 'education' and level == 2 and text.casefold().startswith('bachelor'):
+            degree = paragraph
+        if section in {'experience', 'product'} and level == 2:
+            owner = text
+            employment.setdefault(owner, {'heading': paragraph, 'records': []})
+            context = text
+        if section in {'experience', 'product'} and level == 3:
+            context = text
+        if section in {'experience', 'product'} and owner and is_bullet(paragraph, bullet_ids):
+            employment[owner]['records'].append({'node': paragraph, 'text': text, 'context': context, 'owner': owner})
+        if section == 'projects' and level in {2, 3}:
+            owner = text
+            projects[owner] = {'heading': paragraph, 'records': []}
+        if section == 'projects' and owner in projects and is_bullet(paragraph, bullet_ids):
+            projects[owner]['records'].append({'node': paragraph, 'text': text, 'context': owner, 'owner': owner})
 
-
-def trim_structure(body):
-    children = [node for node in body.childNodes if node.nodeType == node.ELEMENT_NODE and node.localName == 'p']
-    previous_experience = ''
-    for paragraph in children:
-        text = paragraph_text(paragraph).strip()
-        if not text and not elements(paragraph, 'drawing'):
-            paragraph.parentNode.removeChild(paragraph)
-        elif heading_level(paragraph) == 1 and text.casefold() == 'professional experience (continued)':
-            paragraph.parentNode.removeChild(paragraph)
-        elif heading_level(paragraph) == 2 and 'Royal Bank of Canada' in text:
-            if text == previous_experience:
-                paragraph.parentNode.removeChild(paragraph)
-            else:
-                previous_experience = text
-        for tag in ['pageBreakBefore', 'lastRenderedPageBreak', 'br']:
-            for item in elements(paragraph, tag):
-                if tag != 'br' or item.getAttributeNS(WORD, 'type') == 'page':
-                    item.parentNode.removeChild(item)
-    children = [node for node in body.childNodes if node.nodeType == node.ELEMENT_NODE and node.localName == 'p']
-    next_level = 1
-    for paragraph in reversed(children):
-        level = heading_level(paragraph)
-        if not level:
-            next_level = 0
-        elif next_level >= 0 and next_level <= level and next_level != 0:
-            if not paragraph_text(paragraph).casefold().startswith('bachelor of'):
-                paragraph.parentNode.removeChild(paragraph)
-                continue
-            next_level = level
+    if not summary or not degree or not employment or not skills:
+        raise ValueError('The master CV needs summary, technical skills, employment and degree sections for concise tailoring.')
+    compact = settings['compact']
+    extra = settings.get('extra', 0)
+    focus = settings['focus']
+    founder_relevant = focus == 'fullstack' or settings.get('commerce', False) or settings.get('startup', False)
+    project_relevant = focus == 'ai' or settings.get('quantitative', False)
+    selected_jobs = []
+    for key, job in employment.items():
+        if key.startswith('Senior Software Engineer'):
+            count = (5, 4, 3)[compact] + (extra + 1) // 2
+        elif key.startswith('Software Engineer'):
+            count = (3, 3, 2)[compact] + extra // 2
+        elif key.startswith('Founding Software Engineer') and founder_relevant:
+            count = (2, 2, 1)[compact] + extra // 4
         else:
-            next_level = level
+            continue
+        records = select_distinct(job['records'], count, terms)
+        if records:
+            selected_jobs.append((job['heading'], records))
+    selected_projects = []
+    if project_relevant:
+        ranked = sorted(projects.values(), key=lambda project: -matches(paragraph_text(project['heading']), terms))
+        for project in ranked[:1]:
+            records = select_distinct(project['records'], (2, 1, 1)[compact] + extra // 5, terms)
+            if records:
+                selected_projects.append((project['heading'], records))
+
+    skill_groups = []
+    for paragraph in skills:
+        text = paragraph_text(paragraph)
+        category, separator, content = text.partition(':')
+        if not separator:
+            continue
+        # Preserve technology names and parenthetical qualifiers from the master.
+        candidates = re.split(r',\s*(?![^()]*\))|;\s*', content.strip().rstrip('.'))
+        relevant = [(matches(item, terms), item) for item in candidates if matches(item, terms) > 0]
+        relevant.sort(key=lambda pair: -pair[0])
+        if relevant:
+            skill_groups.append((sum(score for score, _ in relevant), paragraph, category,
+                                 [item for _, item in relevant[:(5 if compact == 0 else 4) + extra // 3]]))
+    skill_groups.sort(key=lambda group: -group[0])
+    skill_groups = skill_groups[:3]
+
+    full_text = ' '.join(source_texts(paragraphs))
+    original_nodes = list(body.childNodes)
+    section_properties = next((node for node in original_nodes if node.nodeType == node.ELEMENT_NODE and node.localName == 'sectPr'), None)
+    for node in original_nodes:
+        body.removeChild(node)
+    def append(paragraph):
+        node = paragraph.cloneNode(deep=True)
+        clean_paragraph(node)
+        body.appendChild(node)
+        return node
+    # Keep the contact and right-to-work lines, including original hyperlink runs.
+    for paragraph in paragraphs:
+        if heading_level(paragraph):
+            break
+        text = paragraph_text(paragraph).strip()
+        if not text:
+            continue
+        if text.startswith('Senior Software Engineer'):
+            continue
+        append(paragraph)
+    if settings['rightToWork'] and not re.search(r'\bright to work\b', full_text, re.I):
+        anchor = append(headings['summary'])
+        add_paragraph(doc, anchor, settings['rightToWork'])
+        body.removeChild(anchor)
+
+    append(headings['summary'])
+    summary_node = append(summary)
+    append(headings['skills'])
+    for _, paragraph, category, values in skill_groups:
+        node = append(paragraph)
+        write_runs(node, [(category + ': ', True), (', '.join(values), False)])
+    append(headings['experience'])
+    rewrites = []
+    selections = []
+    for heading, records in selected_jobs:
+        append(heading)
+        for record in records:
+            node = append(record['node'])
+            revised = rewrite(record['text'])
+            write_runs(node, emphasise(revised, terms))
+            rewrites.append({'source': record['text'], 'final': paragraph_text(node).strip()})
+            selections.append({'employment': record['owner'], 'context': record['context'], 'source': record['text']})
+    education = append(headings['education'])
+    write_runs(education, [('EDUCATION', False)])
+    append(degree)
+    if selected_projects:
+        project_heading = append(headings['projects'])
+        write_runs(project_heading, [('PROJECTS', False)])
+        for heading, records in selected_projects:
+            node = append(heading)
+            # Project titles are ordinary paragraphs, with no nested section hierarchy.
+            for style in elements(node, 'pStyle'):
+                style.setAttributeNS(WORD, 'w:val', 'Normal')
+            for record in records:
+                node = append(record['node'])
+                write_runs(node, emphasise(rewrite(record['text']), terms))
+                rewrites.append({'source': record['text'], 'final': paragraph_text(node).strip()})
+                selections.append({'employment': record['owner'], 'context': record['context'], 'source': record['text']})
+    rewrite_summary(summary_node, settings, full_text, [item['final'] for item in rewrites], terms)
+    if section_properties:
+        for footer in elements(section_properties, 'footerReference'):
+            section_properties.removeChild(footer)
+        body.appendChild(section_properties)
+    # Leave font sizes and margins as defined by the original template.
+    # Keep employment headings with their first bullet, but allow long entries to flow.
+    for paragraph in elements(body, 'p'):
+        if heading_level(paragraph):
+            properties = elements(paragraph, 'pPr')
+            props = properties[0] if properties else paragraph.insertBefore(doc.createElementNS(WORD, 'w:pPr'), paragraph.firstChild)
+            props.appendChild(doc.createElementNS(WORD, 'w:keepNext'))
+    return {'rewrites': rewrites, 'selections': selections, 'skills': [category for _, _, category, _ in skill_groups],
+            'founderIncluded': any(paragraph_text(heading).startswith('Founding') for heading, _ in selected_jobs),
+            'projectsIncluded': bool(selected_projects), 'compact': compact,
+            'secondPageEvidence': ['Relevant independent product delivery'] * bool(founder_relevant) +
+                                  ['Relevant technical proof of concept'] * bool(selected_projects)}
+
+
+def remove_private_material(document):
+    body = elements(document, 'body')[0]
+    private = False
+    for node in list(body.childNodes):
+        if node.nodeType != node.ELEMENT_NODE:
+            continue
+        if node.localName == 'p' and paragraph_text(node).strip().upper().startswith('PRIVATE VERIFICATION APPENDIX'):
+            private = True
+        styles = elements(node, 'pStyle')
+        private_note = any(style.getAttributeNS(WORD, 'val') == 'PrivateNote' for style in styles)
+        if private or private_note:
+            if node.localName != 'sectPr':
+                body.removeChild(node)
 
 
 def extract_evidence(source):
     with ZipFile(source) as master:
         document = minidom.parseString(master.read('word/document.xml'))
+        remove_private_material(document)
         bullet_ids = bullet_numbers(master)
         preceding = ''
         records = []
@@ -278,15 +388,109 @@ def extract_evidence(source):
                 bullet = text.lstrip('•▪◦ ')
                 if len(bullet.split()) >= 6 and not re.search(r'@|https?://', bullet):
                     role = preceding if preceding and len(preceding) <= 150 and not re.search(r'@|https?://', preceding) else 'Master CV'
-                    records.append({'role': role, 'text': bullet})
+                    records.append({'role': role, 'text': rewrite(bullet)})
             else:
                 preceding = text
         return records
 
 
+def apply_format_template(content_document, template):
+    formatted = minidom.parseString(template.read('word/document.xml'))
+    target = elements(formatted, 'body')[0]
+    patterns = [node for node in target.childNodes if node.nodeType == node.ELEMENT_NODE and node.localName == 'p']
+    text = paragraph_text
+    def find(value):
+        return next(node for node in patterns if text(node).strip() == value)
+    summary_heading = find('PROFESSIONAL SUMMARY')
+    skills_heading = find('SKILLS')
+    experience_heading = find('EXPERIENCE')
+    education_heading = find('EDUCATION')
+    summary_pattern = patterns[patterns.index(summary_heading) + 1]
+    skill_pattern = patterns[patterns.index(skills_heading) + 1]
+    role_pattern = patterns[patterns.index(experience_heading) + 1]
+    bullet_pattern = patterns[patterns.index(experience_heading) + 2]
+    degree_pattern = patterns[patterns.index(education_heading) + 1]
+    section_properties = next(node for node in target.childNodes if node.nodeType == node.ELEMENT_NODE and node.localName == 'sectPr')
+    for node in list(target.childNodes):
+        target.removeChild(node)
+    # The example owns all document formatting, page settings and contact hyperlinks.
+    for node in patterns[:patterns.index(summary_heading)]:
+        target.appendChild(node.cloneNode(deep=True))
+    section = None
+    source = elements(content_document, 'body')[0]
+    for node in list(source.childNodes):
+        if node.nodeType != node.ELEMENT_NODE or node.localName != 'p':
+            continue
+        value = text(node).strip()
+        level = heading_level(node)
+        if level == 1:
+            section = heading_marker(node)
+            if value == 'PROFESSIONAL SUMMARY':
+                section = 'summary'
+            pattern = {'summary': summary_heading, 'skills': skills_heading,
+                       'experience': experience_heading, 'education': education_heading,
+                       'projects': education_heading}.get(section)
+            if pattern:
+                clone = pattern.cloneNode(deep=True)
+                if section == 'projects':
+                    values = elements(clone, 't')
+                    values[0].firstChild.data = 'PROJECTS'
+                target.appendChild(clone)
+            continue
+        if not section or not value:
+            continue
+        if section in {'experience', 'education'} and level == 2:
+            # Use the example's role, employer and date runs, preserving its tab stops.
+            clone = (degree_pattern if section == 'education' else role_pattern).cloneNode(deep=True)
+            date = re.search(r'(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\s*[–-]\s*(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}|Present)', value)
+            if not date:
+                raise ValueError('An employment or education date could not be read from the master.')
+            title, separator, organisation = value[:date.start()].rstrip().partition(', ')
+            nodes = elements(clone, 't')
+            replacements = [title + separator, organisation, date.group()]
+            nodes[0].firstChild.data = replacements[0]
+            nodes[1].firstChild.data = replacements[1]
+            for entry in nodes[2:-1]:
+                if entry.firstChild:
+                    entry.firstChild.data = ''
+            nodes[-1].firstChild.data = replacements[2]
+        else:
+            pattern = summary_pattern if section == 'summary' else skill_pattern if section == 'skills' else bullet_pattern
+            clone = pattern.cloneNode(deep=True)
+            fragments = []
+            for run in elements(node, 'r'):
+                content = ''.join(t.firstChild.data if t.firstChild else '' for t in elements(run, 't'))
+                bold = any(weight.getAttributeNS(WORD, 'val') not in {'0', 'false', 'off'} for weight in elements(run, 'b'))
+                if content:
+                    fragments.append((content, bold))
+            write_runs(clone, fragments or [(value, False)])
+            if section == 'projects' and not is_bullet(node, bullet_numbers(template)):
+                for number in elements(clone, 'numPr'):
+                    number.parentNode.removeChild(number)
+        target.appendChild(clone)
+    # Remove redundant line breaks in the name paragraph without changing its typography.
+    header = elements(target, 'p')[0]
+    breaks = elements(header, 'br')
+    for item in breaks[1:]:
+        item.parentNode.removeChild(item)
+    width = int(elements(section_properties, 'pgSz')[0].getAttributeNS(WORD, 'w'))
+    margins = elements(section_properties, 'pgMar')[0]
+    usable = width - int(margins.getAttributeNS(WORD, 'left')) - int(margins.getAttributeNS(WORD, 'right'))
+    for paragraph in elements(target, 'p'):
+        for tab in elements(paragraph, 'tabs'):
+            stops = elements(tab, 'tab')
+            for stop in stops[:-1]:
+                tab.removeChild(stop)
+            if stops:
+                stops[-1].setAttributeNS(WORD, 'w:pos', str(usable))
+    target.appendChild(section_properties)
+    return formatted
+
+
 def tailor(source, output, settings):
     with ZipFile(source) as master:
         doc = minidom.parseString(master.read('word/document.xml'))
+        remove_private_material(doc)
         body = elements(doc, 'body')[0]
         paragraphs = [node for node in body.childNodes if node.nodeType == node.ELEMENT_NODE and
                       node.namespaceURI == WORD and node.localName == 'p']
@@ -296,82 +500,29 @@ def tailor(source, output, settings):
             raise ValueError('The master CV needs editable text and a standard Word document body.')
         terms = {search_text(term): weight for term, weight in settings['terms'].items()}
         bullet_ids = bullet_numbers(master)
-        choose_content(paragraphs, bullet_ids, terms, settings['compact'])
-        trim_structure(body)
-        paragraphs = [node for node in paragraphs if node.parentNode is body]
-        rewrites = []
-        for node in paragraphs:
-            original = paragraph_text(node).strip()
-            revised = rewrite(original)
-            if original != revised and is_bullet(node, bullet_ids):
-                write_runs(node, emphasise(revised, terms))
-                if paragraph_text(node).strip() == revised:
-                    rewrites.append({'source': original, 'final': revised})
-        evidence = [item['final'] for item in rewrites]
-        group = []
-        section = ''
-        for node in [*body.childNodes, None]:
-            if node is not None and node.nodeType != node.ELEMENT_NODE:
-                continue
-            if node in paragraphs and is_bullet(node, bullet_ids):
-                if section == 'skills':
-                    reorder_skills(node, terms)
-                group.append(node)
-                continue
-            if len(group) > 1:
-                reorder(group, terms)
-            group = []
-            if node in paragraphs:
-                title = paragraph_text(node).strip().casefold().rstrip(':')
-                if title in {'profile', 'professional summary', 'summary', 'technical skills', 'skills', 'core skills'}:
-                    section = 'skills' if 'skills' in title else 'summary'
-                elif title and section:
-                    if section == 'summary':
-                        rewrite_summary(node, settings, all_text, evidence, terms)
-                    else:
-                        reorder_skills(node, terms)
-                    section = ''
-        anchor = next((node for node in paragraphs if heading_level(node) == 1), nonempty[1])
-        if settings['rightToWork'] and not re.search(r'\bright to work\b', all_text, re.I):
-            add_paragraph(doc, anchor, settings['rightToWork'])
-        # Keep short accomplishment groups with their heading across page boundaries.
-        group = []
-        def keep_group(nodes):
-            if len(nodes) < 2 or len(nodes) > 7:
-                return
-            for paragraph in nodes[:-1]:
-                properties = elements(paragraph, 'pPr')
-                props = properties[0] if properties else paragraph.insertBefore(
-                    doc.createElementNS(WORD, 'w:pPr'), paragraph.firstChild)
-                if not elements(props, 'keepNext'):
-                    props.appendChild(doc.createElementNS(WORD, 'w:keepNext'))
-        for node in list(body.childNodes):
-            if node.nodeType != node.ELEMENT_NODE or node.localName != 'p':
-                continue
-            if heading_level(node):
-                keep_group(group)
-                group = [node]
-            elif group and is_bullet(node, bullet_ids):
-                group.append(node)
-            else:
-                keep_group(group)
-                group = []
-        keep_group(group)
+        selection = build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms)
+        rewrites = selection['rewrites']
         for value in elements(body, 't'):
             for child in value.childNodes:
                 if child.nodeType == child.TEXT_NODE:
                     child.data = child.data.replace('—', '–')
-        with ZipFile(output, 'w') as result:
-            for member in master.infolist():
-                content = doc.toxml(encoding='utf-8') if member.filename == 'word/document.xml' else master.read(member)
-                result.writestr(copy.copy(member), content)
-        relationships = minidom.parseString(master.read('word/_rels/document.xml.rels'))
+        with ZipFile(settings['formatTemplate']) as template:
+            doc = apply_format_template(doc, template)
+            body = elements(doc, 'body')[0]
+            bullet_ids = bullet_numbers(template)
+            with ZipFile(output, 'w') as result:
+                for member in template.infolist():
+                    content = doc.toxml(encoding='utf-8') if member.filename == 'word/document.xml' else template.read(member)
+                    result.writestr(copy.copy(member), content)
+            relationships = minidom.parseString(template.read('word/_rels/document.xml.rels'))
+        used_links = {node.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')
+                      for node in elements(body, 'hyperlink')}
         hyperlinks = [item.getAttribute('Target') for item in relationships.getElementsByTagName('Relationship')
-                      if item.getAttribute('Type').endswith('/hyperlink') and item.getAttribute('TargetMode') == 'External']
+                      if item.getAttribute('Id') in used_links and item.getAttribute('TargetMode') == 'External']
         final_text = '\n'.join(source_texts(elements(body, 'p')))
         if not re.search(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', final_text):
             raise ValueError('The tailored CV is missing an email contact.')
-        print(json.dumps({'hyperlinks': hyperlinks, 'rewrites': rewrites, 'text': '\n'.join(source_texts(elements(body, 'p'))),
+        print(json.dumps({**selection, 'hyperlinks': hyperlinks, 'rewrites': rewrites, 'text': '\n'.join(source_texts(elements(body, 'p'))),
                           'bullets': source_texts([node for node in elements(body, 'p') if is_bullet(node, bullet_ids)])}))
 
 

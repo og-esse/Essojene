@@ -18,7 +18,7 @@ function run(argv) {
     ink.origin.x+ink.size.width > box.origin.x+box.size.width ||
     ink.origin.y+ink.size.height > box.origin.y+box.size.height;
   pages.push({page:index+1,preview:path,words:text.trim().split(/\s+/).length,text,clipped,
-    usedHeight:ink.size.height/box.size.height});
+    usedHeight:ink.size.height/box.size.height, bottom:ink.origin.y, top:ink.origin.y+ink.size.height, pageHeight:box.size.height});
  }
  return JSON.stringify(pages);
 }
