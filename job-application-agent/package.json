@@ -6,6 +6,18 @@
     "node": ">=20.12"
   },
   "dependencies": {
-    "playwright-core": "1.65.2"
+    "playwright-core": "1.65.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "review:build": "tsc -p review-ui/tsconfig.json && node build-review.mjs",
+    "review": "npm run review:build && node review-server.mjs"
   }
 }

@@ -169,7 +169,8 @@ export async function applicationQuestions(page, filled = [], applicant = {}) {
     const optional = new Set(['LinkedIn Profile', 'Portfolio', 'GitHub']);
     if (applicant.preferredName) optional.add('Preferred Name');
     const questions = Array.from(form.querySelectorAll('input, textarea, select, [role=checkbox], [role=radio], [role=combobox]'))
-      .filter(field => field.type !== 'hidden' && !field.disabled && field.getClientRects().length &&
+      .filter(field => (field.required || field.getAttribute('aria-required') === 'true' || field.closest('[aria-required=true]')) &&
+        field.type !== 'hidden' && !field.disabled && field.getClientRects().length &&
         !field.closest('[aria-hidden=true]') && !standard.has(field.id))
       .map(field => field.getAttribute('aria-label') || Array.from(field.labels ?? [], label => label.textContent.trim()).join(' ') ||
         field.getAttribute('aria-labelledby')?.split(/\s+/).map(id => document.getElementById(id)?.textContent.trim()).join(' ') ||
