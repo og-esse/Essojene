@@ -23,7 +23,7 @@ Use the job ID from `scan`, `list`, or `import`. The `draft` command prints the 
 
 ## Tailor the master CV
 
-The agent uses `Esse_Ogbaran_Master_CV.docx` as the verified source. It keeps the Word template, contact links and formatting, selects and reorders relevant experience, and updates the summary from supported facts. Every application copy gets a matching PDF with selectable text and a verified maximum of two pages. Only that PDF is eligible for agent submission. The master and generated copies are ignored by Git.
+The agent uses `Esse_Ogbaran_Master_CV_Updated.docx` as the verified source. It keeps the Word template, contact links and formatting, selects and reorders relevant experience, and updates the summary from supported facts. Every application copy gets a matching PDF with selectable text and a verified maximum of two pages. Only that PDF is eligible for agent submission. The master and generated copies are ignored by Git.
 
 The CV editor ranks master evidence using the role, technical requirements, and industry signals from the posting. It rewrites verified accomplishments and builds the summary around relevant work. A separate pre-export check flags em dashes, listed filler phrases, duplicate bullets, and copied sentences from the posting. The private `cv-review.json` records the role analysis, covered keywords, gaps to review, and original wording for each rewritten bullet.
 
@@ -172,6 +172,9 @@ Existing recipient approvals apply to their original CV and answers. A refreshed
 
 ## Formatting reference
 
-Career facts come from Esse_Ogbaran_Master_CV.docx. The document Esse Ogbaran - Design Systems Practice CV Revised.docx supplies the fixed presentation. Generated copies retain its package styles, fonts, section borders, paragraph spacing, numbering, page settings, contact header and hyperlinks. Only the selected career content and its emphasis are changed. The formatting reference is private and ignored by Git. Its bytes are part of the generation fingerprint so saved edits produce new application versions.
+Career facts come from Esse_Ogbaran_Master_CV_Updated.docx. The document Esse Ogbaran - Design Systems Practice CV Revised.docx supplies the fixed presentation. Generated copies retain its package styles, fonts, section borders, paragraph spacing, numbering, page settings, contact header and hyperlinks. Only the selected career content and its emphasis are changed. The formatting reference is private and ignored by Git. Its bytes are part of the generation fingerprint so saved edits produce new application versions.
 
 CV rendering now measures page content height within the template's usable area. It starts with the strongest relevant evidence and restores further ranked accomplishments and skills while substantial whitespace remains, targeting approximately 85–90% utilisation. Each candidate is rendered again, with the previous one-page version retained if the next selection overflows. Iterations are recorded in cv-review.json. The template's redundant name-header line breaks are reduced, date tabs are aligned to the usable right edge, and skill category labels have colons. Font sizes and paragraph spacing are preserved.
+
+
+The updated master is the active experience bank. PrivateNote paragraphs and the private verification appendix are removed before content selection or evidence extraction for cover letters. Skills awaiting confirmation stay excluded. Measurements flagged by the appendix are omitted or replaced with supported qualitative descriptions. The master and the separate formatting reference are read-only inputs to generation. Existing Word styling continues to come from the Design Systems Practice CV Revised example.

@@ -175,6 +175,8 @@ def select_distinct(records, count, terms):
                     (0.8 if re.search(r'\d+(?:%|[KM]\+)|ahead of schedule', item['text']) else 0)))
     selected = []
     for item in ranked:
+        if any(item['text'].startswith(prefix) for prefix in ['Improved the customer journey, increasing engagement', 'Designed and shipped interactive applications and games']):
+            continue
         if matches(item['text'], terms) + matches(item['context'], terms) == 0:
             continue
         words = set(search_text(item['text']).split())
@@ -386,6 +388,8 @@ def extract_evidence(source):
                 continue
             if is_bullet(paragraph, bullet_ids):
                 bullet = text.lstrip('•▪◦ ')
+                if bullet.startswith(('Improved the customer journey, increasing engagement', 'Designed and shipped interactive applications and games')):
+                    continue
                 if len(bullet.split()) >= 6 and not re.search(r'@|https?://', bullet):
                     role = preceding if preceding and len(preceding) <= 150 and not re.search(r'@|https?://', preceding) else 'Master CV'
                     records.append({'role': role, 'text': rewrite(bullet)})
@@ -425,7 +429,7 @@ def apply_format_template(content_document, template):
         level = heading_level(node)
         if level == 1:
             section = heading_marker(node)
-            if value == 'PROFESSIONAL SUMMARY':
+            if value.upper().startswith('PROFESSIONAL SUMMARY'):
                 section = 'summary'
             pattern = {'summary': summary_heading, 'skills': skills_heading,
                        'experience': experience_heading, 'education': education_heading,

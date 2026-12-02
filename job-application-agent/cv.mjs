@@ -184,7 +184,7 @@ export async function tailorCV(job, profile, master, directory) {
             hyperlinks.push({url,status:'unverified'});
           }
         }
-        const review = { layoutIterations: iterations, contentPolicy: 'one-page-default', formatTemplate, selection: {
+        const review = { careerSource: source, layoutIterations: iterations, contentPolicy: 'one-page-default', formatTemplate, selection: {
             founderIncluded: edited.founderIncluded, projectsIncluded: edited.projectsIncluded, skills: edited.skills,
             compact: edited.compact, secondPageEvidence: edited.secondPageEvidence, selections: edited.selections,
           }, hyperlinks, employer: job.company, role: job.title, ...analysis, pages, includedKeywords,
