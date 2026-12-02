@@ -1,0 +1,11 @@
+{
+  "name": "job-application-agent",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

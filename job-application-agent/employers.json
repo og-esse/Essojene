@@ -1,0 +1,2884 @@
+[
+  {
+    "company": "HSBC",
+    "domain": "hsbc.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://hsbc.com/careers/",
+      "https://hsbc.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Barclays",
+    "domain": "home.barclays",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://home.barclays/careers/",
+      "https://home.barclays/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Lloyds Banking Group",
+    "domain": "lloydsbankinggroup.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://lloydsbankinggroup.com/careers/",
+      "https://lloydsbankinggroup.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "NatWest",
+    "domain": "jobs.natwestgroup.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://jobs.natwestgroup.com/careers/",
+      "https://jobs.natwestgroup.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Santander",
+    "domain": "santander.co.uk",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://santander.co.uk/careers/",
+      "https://santander.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Standard Chartered",
+    "domain": "sc.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://sc.com/careers/",
+      "https://sc.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Deutsche Bank",
+    "domain": "db.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://db.com/careers/",
+      "https://db.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "JPMorgan Chase",
+    "domain": "jpmorganchase.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://jpmorganchase.com/careers/",
+      "https://jpmorganchase.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Goldman Sachs",
+    "domain": "goldmansachs.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://goldmansachs.com/careers/",
+      "https://goldmansachs.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Morgan Stanley",
+    "domain": "morganstanley.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://morganstanley.com/careers/",
+      "https://morganstanley.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "UBS",
+    "domain": "ubs.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://ubs.com/careers/",
+      "https://ubs.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Citi",
+    "domain": "citigroup.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://citigroup.com/careers/",
+      "https://citigroup.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Bank of America",
+    "domain": "bankofamerica.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://bankofamerica.com/careers/",
+      "https://bankofamerica.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "BNP Paribas",
+    "domain": "group.bnpparibas",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://group.bnpparibas/careers/",
+      "https://group.bnpparibas/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Societe Generale",
+    "domain": "societegenerale.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://societegenerale.com/careers/",
+      "https://societegenerale.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Credit Agricole",
+    "domain": "credit-agricole.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://credit-agricole.com/careers/",
+      "https://credit-agricole.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "RBC",
+    "domain": "rbc.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://rbc.com/careers/",
+      "https://rbc.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Scotiabank",
+    "domain": "scotiabank.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://scotiabank.com/careers/",
+      "https://scotiabank.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "TD",
+    "domain": "td.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://td.com/careers/",
+      "https://td.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "BMO",
+    "domain": "bmo.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://bmo.com/careers/",
+      "https://bmo.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Nomura",
+    "domain": "nomura.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://nomura.com/careers/",
+      "https://nomura.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "MUFG",
+    "domain": "mufg.jp",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://mufg.jp/careers/",
+      "https://mufg.jp/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "SMBC",
+    "domain": "smbcgroup.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://smbcgroup.com/careers/",
+      "https://smbcgroup.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ING",
+    "domain": "ing.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://ing.com/careers/",
+      "https://ing.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ABN AMRO",
+    "domain": "abnamro.com",
+    "sector": "banking",
+    "careerCandidates": [
+      "https://abnamro.com/careers/",
+      "https://abnamro.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "BlackRock",
+    "domain": "blackrock.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://blackrock.com/careers/",
+      "https://blackrock.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Vanguard",
+    "domain": "vanguard.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://vanguard.com/careers/",
+      "https://vanguard.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Fidelity International",
+    "domain": "fidelityinternational.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://fidelityinternational.com/careers/",
+      "https://fidelityinternational.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Schroders",
+    "domain": "schroders.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://schroders.com/careers/",
+      "https://schroders.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Legal and General",
+    "domain": "legalandgeneral.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://legalandgeneral.com/careers/",
+      "https://legalandgeneral.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "M&G",
+    "domain": "mandg.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://mandg.com/careers/",
+      "https://mandg.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "abrdn",
+    "domain": "abrdn.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://abrdn.com/careers/",
+      "https://abrdn.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Man Group",
+    "domain": "man.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://man.com/careers/",
+      "https://man.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Invesco",
+    "domain": "invesco.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://invesco.com/careers/",
+      "https://invesco.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "State Street",
+    "domain": "statestreet.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://statestreet.com/careers/",
+      "https://statestreet.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "BNY",
+    "domain": "bny.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://bny.com/careers/",
+      "https://bny.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Northern Trust",
+    "domain": "northerntrust.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://northerntrust.com/careers/",
+      "https://northerntrust.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Wellington Management",
+    "domain": "wellington.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://wellington.com/careers/",
+      "https://wellington.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "PIMCO",
+    "domain": "pimco.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://pimco.com/careers/",
+      "https://pimco.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Janus Henderson",
+    "domain": "janushenderson.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://janushenderson.com/careers/",
+      "https://janushenderson.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Aviva",
+    "domain": "aviva.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://aviva.com/careers/",
+      "https://aviva.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Allianz",
+    "domain": "allianz.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://allianz.com/careers/",
+      "https://allianz.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "AXA",
+    "domain": "axa.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://axa.com/careers/",
+      "https://axa.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Aegon",
+    "domain": "aegon.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://aegon.com/careers/",
+      "https://aegon.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "DWS",
+    "domain": "dws.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://dws.com/careers/",
+      "https://dws.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Monzo",
+    "domain": "monzo.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://monzo.com/careers/",
+      "https://monzo.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Starling Bank",
+    "domain": "starlingbank.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://starlingbank.com/careers/",
+      "https://starlingbank.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Revolut",
+    "domain": "revolut.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://revolut.com/careers/",
+      "https://revolut.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Wise",
+    "domain": "wise.jobs",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://wise.jobs/careers/",
+      "https://wise.jobs/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Zopa",
+    "domain": "zopa.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://zopa.com/careers/",
+      "https://zopa.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "OakNorth",
+    "domain": "oaknorth.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://oaknorth.com/careers/",
+      "https://oaknorth.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Tide",
+    "domain": "tide.co",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://tide.co/careers/",
+      "https://tide.co/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Allica Bank",
+    "domain": "allica.bank",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://allica.bank/careers/",
+      "https://allica.bank/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Atom Bank",
+    "domain": "atombank.co.uk",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://atombank.co.uk/careers/",
+      "https://atombank.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ClearBank",
+    "domain": "clear.bank",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://clear.bank/careers/",
+      "https://clear.bank/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Chip",
+    "domain": "getchip.uk",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://getchip.uk/careers/",
+      "https://getchip.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Moneybox",
+    "domain": "moneyboxapp.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://moneyboxapp.com/careers/",
+      "https://moneyboxapp.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Plum",
+    "domain": "withplum.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://withplum.com/careers/",
+      "https://withplum.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Nutmeg",
+    "domain": "nutmeg.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://nutmeg.com/careers/",
+      "https://nutmeg.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Freetrade",
+    "domain": "freetrade.io",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://freetrade.io/careers/",
+      "https://freetrade.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Trading 212",
+    "domain": "trading212.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://trading212.com/careers/",
+      "https://trading212.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "eToro",
+    "domain": "etoro.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://etoro.com/careers/",
+      "https://etoro.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Robinhood",
+    "domain": "robinhood.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://robinhood.com/careers/",
+      "https://robinhood.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Cleo",
+    "domain": "meetcleo.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://meetcleo.com/careers/",
+      "https://meetcleo.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Curve",
+    "domain": "curve.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://curve.com/careers/",
+      "https://curve.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Stripe",
+    "domain": "stripe.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://stripe.com/careers/",
+      "https://stripe.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Adyen",
+    "domain": "adyen.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://adyen.com/careers/",
+      "https://adyen.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Checkout.com",
+    "domain": "checkout.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://checkout.com/careers/",
+      "https://checkout.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "GoCardless",
+    "domain": "gocardless.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://gocardless.com/careers/",
+      "https://gocardless.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "SumUp",
+    "domain": "sumup.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://sumup.com/careers/",
+      "https://sumup.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Worldpay",
+    "domain": "worldpay.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://worldpay.com/careers/",
+      "https://worldpay.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Visa",
+    "domain": "visa.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://visa.com/careers/",
+      "https://visa.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Mastercard",
+    "domain": "mastercard.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://mastercard.com/careers/",
+      "https://mastercard.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "American Express",
+    "domain": "americanexpress.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://americanexpress.com/careers/",
+      "https://americanexpress.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "PayPal",
+    "domain": "paypal.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://paypal.com/careers/",
+      "https://paypal.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Block",
+    "domain": "block.xyz",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://block.xyz/careers/",
+      "https://block.xyz/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Klarna",
+    "domain": "klarna.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://klarna.com/careers/",
+      "https://klarna.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Affirm",
+    "domain": "affirm.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://affirm.com/careers/",
+      "https://affirm.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Mollie",
+    "domain": "mollie.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://mollie.com/careers/",
+      "https://mollie.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Rapyd",
+    "domain": "rapyd.net",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://rapyd.net/careers/",
+      "https://rapyd.net/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Airwallex",
+    "domain": "airwallex.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://airwallex.com/careers/",
+      "https://airwallex.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "TrueLayer",
+    "domain": "truelayer.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://truelayer.com/careers/",
+      "https://truelayer.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Yapily",
+    "domain": "yapily.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://yapily.com/careers/",
+      "https://yapily.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Salt Edge",
+    "domain": "saltedge.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://saltedge.com/careers/",
+      "https://saltedge.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Volt",
+    "domain": "volt.io",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://volt.io/careers/",
+      "https://volt.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Plaid",
+    "domain": "plaid.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://plaid.com/careers/",
+      "https://plaid.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Tink",
+    "domain": "tink.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://tink.com/careers/",
+      "https://tink.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Thought Machine",
+    "domain": "thoughtmachine.net",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://thoughtmachine.net/careers/",
+      "https://thoughtmachine.net/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "10x Banking",
+    "domain": "10xbanking.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://10xbanking.com/careers/",
+      "https://10xbanking.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Form3",
+    "domain": "form3.tech",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://form3.tech/careers/",
+      "https://form3.tech/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Featurespace",
+    "domain": "featurespace.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://featurespace.com/careers/",
+      "https://featurespace.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ComplyAdvantage",
+    "domain": "complyadvantage.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://complyadvantage.com/careers/",
+      "https://complyadvantage.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Onfido",
+    "domain": "onfido.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://onfido.com/careers/",
+      "https://onfido.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Tractable",
+    "domain": "tractable.ai",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://tractable.ai/careers/",
+      "https://tractable.ai/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Quantexa",
+    "domain": "quantexa.com",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://quantexa.com/careers/",
+      "https://quantexa.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Google",
+    "domain": "google.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://google.com/careers/",
+      "https://google.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Microsoft",
+    "domain": "microsoft.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://microsoft.com/careers/",
+      "https://microsoft.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Amazon",
+    "domain": "amazon.jobs",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://amazon.jobs/careers/",
+      "https://amazon.jobs/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Apple",
+    "domain": "apple.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://apple.com/careers/",
+      "https://apple.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Meta",
+    "domain": "metacareers.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://metacareers.com/careers/",
+      "https://metacareers.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Netflix",
+    "domain": "jobs.netflix.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://jobs.netflix.com/careers/",
+      "https://jobs.netflix.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Spotify",
+    "domain": "lifeatspotify.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://lifeatspotify.com/careers/",
+      "https://lifeatspotify.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Bloomberg",
+    "domain": "bloomberg.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://bloomberg.com/careers/",
+      "https://bloomberg.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "LSEG",
+    "domain": "lseg.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://lseg.com/careers/",
+      "https://lseg.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "S&P Global",
+    "domain": "spglobal.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://spglobal.com/careers/",
+      "https://spglobal.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "FactSet",
+    "domain": "factset.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://factset.com/careers/",
+      "https://factset.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Morningstar",
+    "domain": "morningstar.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://morningstar.com/careers/",
+      "https://morningstar.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Moody's",
+    "domain": "moodys.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://moodys.com/careers/",
+      "https://moodys.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ICE",
+    "domain": "ice.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://ice.com/careers/",
+      "https://ice.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Nasdaq",
+    "domain": "nasdaq.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://nasdaq.com/careers/",
+      "https://nasdaq.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Cisco",
+    "domain": "cisco.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://cisco.com/careers/",
+      "https://cisco.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "IBM",
+    "domain": "ibm.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://ibm.com/careers/",
+      "https://ibm.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Oracle",
+    "domain": "oracle.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://oracle.com/careers/",
+      "https://oracle.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "SAP",
+    "domain": "sap.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://sap.com/careers/",
+      "https://sap.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Salesforce",
+    "domain": "salesforce.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://salesforce.com/careers/",
+      "https://salesforce.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Adobe",
+    "domain": "adobe.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://adobe.com/careers/",
+      "https://adobe.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ServiceNow",
+    "domain": "servicenow.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://servicenow.com/careers/",
+      "https://servicenow.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Workday",
+    "domain": "workday.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://workday.com/careers/",
+      "https://workday.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Atlassian",
+    "domain": "atlassian.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://atlassian.com/careers/",
+      "https://atlassian.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "HubSpot",
+    "domain": "hubspot.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://hubspot.com/careers/",
+      "https://hubspot.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Zendesk",
+    "domain": "zendesk.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://zendesk.com/careers/",
+      "https://zendesk.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Intercom",
+    "domain": "intercom.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://intercom.com/careers/",
+      "https://intercom.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Contentful",
+    "domain": "contentful.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://contentful.com/careers/",
+      "https://contentful.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Klaviyo",
+    "domain": "klaviyo.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://klaviyo.com/careers/",
+      "https://klaviyo.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Twilio",
+    "domain": "twilio.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://twilio.com/careers/",
+      "https://twilio.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Datadog",
+    "domain": "datadoghq.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://datadoghq.com/careers/",
+      "https://datadoghq.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Elastic",
+    "domain": "elastic.co",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://elastic.co/careers/",
+      "https://elastic.co/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Grafana Labs",
+    "domain": "grafana.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://grafana.com/careers/",
+      "https://grafana.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Cloudflare",
+    "domain": "cloudflare.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://cloudflare.com/careers/",
+      "https://cloudflare.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "MongoDB",
+    "domain": "mongodb.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://mongodb.com/careers/",
+      "https://mongodb.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Confluent",
+    "domain": "confluent.io",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://confluent.io/careers/",
+      "https://confluent.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Snowflake",
+    "domain": "snowflake.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://snowflake.com/careers/",
+      "https://snowflake.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Databricks",
+    "domain": "databricks.com",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://databricks.com/careers/",
+      "https://databricks.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Docker",
+    "domain": "docker.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://docker.com/careers/",
+      "https://docker.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Canonical",
+    "domain": "canonical.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://canonical.com/careers/",
+      "https://canonical.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Red Hat",
+    "domain": "redhat.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://redhat.com/careers/",
+      "https://redhat.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "GitHub",
+    "domain": "github.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://github.com/careers/",
+      "https://github.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "GitLab",
+    "domain": "gitlab.com",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://gitlab.com/careers/",
+      "https://gitlab.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Snyk",
+    "domain": "snyk.io",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://snyk.io/careers/",
+      "https://snyk.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Samsara",
+    "domain": "samsara.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://samsara.com/careers/",
+      "https://samsara.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Okta",
+    "domain": "okta.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://okta.com/careers/",
+      "https://okta.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Auth0",
+    "domain": "auth0.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://auth0.com/careers/",
+      "https://auth0.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Figma",
+    "domain": "figma.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://figma.com/careers/",
+      "https://figma.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Canva",
+    "domain": "canva.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://canva.com/careers/",
+      "https://canva.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Notion",
+    "domain": "notion.so",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://notion.so/careers/",
+      "https://notion.so/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Miro",
+    "domain": "miro.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://miro.com/careers/",
+      "https://miro.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Asana",
+    "domain": "asana.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://asana.com/careers/",
+      "https://asana.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "monday.com",
+    "domain": "monday.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://monday.com/careers/",
+      "https://monday.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Airtable",
+    "domain": "airtable.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://airtable.com/careers/",
+      "https://airtable.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Linear",
+    "domain": "linear.app",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://linear.app/careers/",
+      "https://linear.app/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Typeform",
+    "domain": "typeform.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://typeform.com/careers/",
+      "https://typeform.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Personio",
+    "domain": "personio.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://personio.com/careers/",
+      "https://personio.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "HiBob",
+    "domain": "hibob.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://hibob.com/careers/",
+      "https://hibob.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Deel",
+    "domain": "deel.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://deel.com/careers/",
+      "https://deel.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Remote",
+    "domain": "remote.com",
+    "sector": "SaaS",
+    "careerCandidates": [
+      "https://remote.com/careers/",
+      "https://remote.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Synthesia",
+    "domain": "synthesia.io",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://synthesia.io/careers/",
+      "https://synthesia.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ElevenLabs",
+    "domain": "elevenlabs.io",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://elevenlabs.io/careers/",
+      "https://elevenlabs.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Anthropic",
+    "domain": "anthropic.com",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://anthropic.com/careers/",
+      "https://anthropic.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "OpenAI",
+    "domain": "openai.com",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://openai.com/careers/",
+      "https://openai.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Google DeepMind",
+    "domain": "deepmind.google",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://deepmind.google/careers/",
+      "https://deepmind.google/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Cohere",
+    "domain": "cohere.com",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://cohere.com/careers/",
+      "https://cohere.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Mistral AI",
+    "domain": "mistral.ai",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://mistral.ai/careers/",
+      "https://mistral.ai/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Hugging Face",
+    "domain": "huggingface.co",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://huggingface.co/careers/",
+      "https://huggingface.co/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Stability AI",
+    "domain": "stability.ai",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://stability.ai/careers/",
+      "https://stability.ai/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Wayve",
+    "domain": "wayve.ai",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://wayve.ai/careers/",
+      "https://wayve.ai/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "PolyAI",
+    "domain": "poly.ai",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://poly.ai/careers/",
+      "https://poly.ai/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Faculty",
+    "domain": "faculty.ai",
+    "sector": "AI",
+    "careerCandidates": [
+      "https://faculty.ai/careers/",
+      "https://faculty.ai/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "G-Research",
+    "domain": "gresearch.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://gresearch.com/careers/",
+      "https://gresearch.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Jane Street",
+    "domain": "janestreet.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://janestreet.com/careers/",
+      "https://janestreet.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Citadel",
+    "domain": "citadel.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://citadel.com/careers/",
+      "https://citadel.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Citadel Securities",
+    "domain": "citadelsecurities.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://citadelsecurities.com/careers/",
+      "https://citadelsecurities.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Two Sigma",
+    "domain": "twosigma.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://twosigma.com/careers/",
+      "https://twosigma.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Hudson River Trading",
+    "domain": "hudsonrivertrading.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://hudsonrivertrading.com/careers/",
+      "https://hudsonrivertrading.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Jump Trading",
+    "domain": "jumptrading.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://jumptrading.com/careers/",
+      "https://jumptrading.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "DRW",
+    "domain": "drw.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://drw.com/careers/",
+      "https://drw.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Optiver",
+    "domain": "optiver.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://optiver.com/careers/",
+      "https://optiver.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "IMC",
+    "domain": "imc.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://imc.com/careers/",
+      "https://imc.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "XTX Markets",
+    "domain": "xtxmarkets.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://xtxmarkets.com/careers/",
+      "https://xtxmarkets.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Marshall Wace",
+    "domain": "mwam.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://mwam.com/careers/",
+      "https://mwam.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Point72",
+    "domain": "point72.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://point72.com/careers/",
+      "https://point72.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Millennium",
+    "domain": "mlp.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://mlp.com/careers/",
+      "https://mlp.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Brevan Howard",
+    "domain": "brevanhoward.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://brevanhoward.com/careers/",
+      "https://brevanhoward.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Squarepoint",
+    "domain": "squarepoint-capital.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://squarepoint-capital.com/careers/",
+      "https://squarepoint-capital.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Qube Research",
+    "domain": "qube-rt.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://qube-rt.com/careers/",
+      "https://qube-rt.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Balyasny",
+    "domain": "bamfunds.com",
+    "sector": "investment",
+    "careerCandidates": [
+      "https://bamfunds.com/careers/",
+      "https://bamfunds.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Deliveroo",
+    "domain": "deliveroo.co.uk",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://deliveroo.co.uk/careers/",
+      "https://deliveroo.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Just Eat Takeaway",
+    "domain": "justeattakeaway.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://justeattakeaway.com/careers/",
+      "https://justeattakeaway.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Uber",
+    "domain": "uber.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://uber.com/careers/",
+      "https://uber.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Bolt",
+    "domain": "bolt.eu",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://bolt.eu/careers/",
+      "https://bolt.eu/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Booking.com",
+    "domain": "booking.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://booking.com/careers/",
+      "https://booking.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Expedia",
+    "domain": "expediagroup.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://expediagroup.com/careers/",
+      "https://expediagroup.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Skyscanner",
+    "domain": "skyscanner.net",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://skyscanner.net/careers/",
+      "https://skyscanner.net/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Trainline",
+    "domain": "thetrainline.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://thetrainline.com/careers/",
+      "https://thetrainline.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Ocado Technology",
+    "domain": "ocadogroup.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://ocadogroup.com/careers/",
+      "https://ocadogroup.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Tesco",
+    "domain": "tescoplc.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://tescoplc.com/careers/",
+      "https://tescoplc.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Sainsbury's",
+    "domain": "sainsburys.jobs",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://sainsburys.jobs/careers/",
+      "https://sainsburys.jobs/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Marks and Spencer",
+    "domain": "jobs.marksandspencer.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://jobs.marksandspencer.com/careers/",
+      "https://jobs.marksandspencer.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "John Lewis",
+    "domain": "jlpjobs.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://jlpjobs.com/careers/",
+      "https://jlpjobs.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ASOS",
+    "domain": "asos.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://asos.com/careers/",
+      "https://asos.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Farfetch",
+    "domain": "farfetch.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://farfetch.com/careers/",
+      "https://farfetch.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Depop",
+    "domain": "depop.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://depop.com/careers/",
+      "https://depop.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Vinted",
+    "domain": "vinted.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://vinted.com/careers/",
+      "https://vinted.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "eBay",
+    "domain": "ebayinc.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://ebayinc.com/careers/",
+      "https://ebayinc.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Shopify",
+    "domain": "shopify.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://shopify.com/careers/",
+      "https://shopify.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Etsy",
+    "domain": "etsy.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://etsy.com/careers/",
+      "https://etsy.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Kingfisher",
+    "domain": "kingfisher.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://kingfisher.com/careers/",
+      "https://kingfisher.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Dunnhumby",
+    "domain": "dunnhumby.com",
+    "sector": "commerce",
+    "careerCandidates": [
+      "https://dunnhumby.com/careers/",
+      "https://dunnhumby.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Auto Trader",
+    "domain": "autotrader.co.uk",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://autotrader.co.uk/careers/",
+      "https://autotrader.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Rightmove",
+    "domain": "rightmove.co.uk",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://rightmove.co.uk/careers/",
+      "https://rightmove.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Zoopla",
+    "domain": "zoopla.co.uk",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://zoopla.co.uk/careers/",
+      "https://zoopla.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Zoopla Houseful",
+    "domain": "houseful.co.uk",
+    "sector": "technology",
+    "careerCandidates": [
+      "https://houseful.co.uk/careers/",
+      "https://houseful.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Accenture",
+    "domain": "accenture.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://accenture.com/careers/",
+      "https://accenture.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Thoughtworks",
+    "domain": "thoughtworks.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://thoughtworks.com/careers/",
+      "https://thoughtworks.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "EPAM",
+    "domain": "epam.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://epam.com/careers/",
+      "https://epam.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Endava",
+    "domain": "endava.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://endava.com/careers/",
+      "https://endava.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "BJSS",
+    "domain": "bjss.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://bjss.com/careers/",
+      "https://bjss.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Capgemini",
+    "domain": "capgemini.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://capgemini.com/careers/",
+      "https://capgemini.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Deloitte",
+    "domain": "deloitte.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://deloitte.com/careers/",
+      "https://deloitte.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "PwC",
+    "domain": "pwc.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://pwc.com/careers/",
+      "https://pwc.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "EY",
+    "domain": "ey.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://ey.com/careers/",
+      "https://ey.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "KPMG",
+    "domain": "kpmg.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://kpmg.com/careers/",
+      "https://kpmg.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "PA Consulting",
+    "domain": "paconsulting.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://paconsulting.com/careers/",
+      "https://paconsulting.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Oliver Wyman",
+    "domain": "oliverwyman.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://oliverwyman.com/careers/",
+      "https://oliverwyman.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Baringa",
+    "domain": "baringa.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://baringa.com/careers/",
+      "https://baringa.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "AND Digital",
+    "domain": "and.digital",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://and.digital/careers/",
+      "https://and.digital/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Made Tech",
+    "domain": "madetech.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://madetech.com/careers/",
+      "https://madetech.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Softwire",
+    "domain": "softwire.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://softwire.com/careers/",
+      "https://softwire.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Scott Logic",
+    "domain": "scottlogic.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://scottlogic.com/careers/",
+      "https://scottlogic.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Equal Experts",
+    "domain": "equalexperts.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://equalexperts.com/careers/",
+      "https://equalexperts.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Netcompany",
+    "domain": "netcompany.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://netcompany.com/careers/",
+      "https://netcompany.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Version 1",
+    "domain": "version1.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://version1.com/careers/",
+      "https://version1.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Slalom",
+    "domain": "slalom.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://slalom.com/careers/",
+      "https://slalom.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Globant",
+    "domain": "globant.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://globant.com/careers/",
+      "https://globant.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Publicis Sapient",
+    "domain": "publicissapient.com",
+    "sector": "consultancy",
+    "careerCandidates": [
+      "https://publicissapient.com/careers/",
+      "https://publicissapient.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Multiverse",
+    "domain": "multiverse.io",
+    "sector": "startup",
+    "careerCandidates": [
+      "https://multiverse.io/careers/",
+      "https://multiverse.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Beamery",
+    "domain": "beamery.com",
+    "sector": "startup",
+    "careerCandidates": [
+      "https://beamery.com/careers/",
+      "https://beamery.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Beam",
+    "domain": "beam.org",
+    "sector": "startup",
+    "careerCandidates": [
+      "https://beam.org/careers/",
+      "https://beam.org/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Cuvva",
+    "domain": "cuvva.com",
+    "sector": "startup",
+    "careerCandidates": [
+      "https://cuvva.com/careers/",
+      "https://cuvva.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Marshmallow",
+    "domain": "marshmallow.com",
+    "sector": "startup",
+    "careerCandidates": [
+      "https://marshmallow.com/careers/",
+      "https://marshmallow.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Zego",
+    "domain": "zego.com",
+    "sector": "startup",
+    "careerCandidates": [
+      "https://zego.com/careers/",
+      "https://zego.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Lendable",
+    "domain": "lendable.co.uk",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://lendable.co.uk/careers/",
+      "https://lendable.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Funding Circle",
+    "domain": "fundingcircle.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://fundingcircle.com/careers/",
+      "https://fundingcircle.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "iwoca",
+    "domain": "iwoca.co.uk",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://iwoca.co.uk/careers/",
+      "https://iwoca.co.uk/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Liberis",
+    "domain": "liberis.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://liberis.com/careers/",
+      "https://liberis.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Paddle",
+    "domain": "paddle.com",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://paddle.com/careers/",
+      "https://paddle.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Primer",
+    "domain": "primer.io",
+    "sector": "payments",
+    "careerCandidates": [
+      "https://primer.io/careers/",
+      "https://primer.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Griffin",
+    "domain": "griffin.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://griffin.com/careers/",
+      "https://griffin.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Weavr",
+    "domain": "weavr.io",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://weavr.io/careers/",
+      "https://weavr.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Modulr",
+    "domain": "modulrfinance.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://modulrfinance.com/careers/",
+      "https://modulrfinance.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Pleo",
+    "domain": "pleo.io",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://pleo.io/careers/",
+      "https://pleo.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Spendesk",
+    "domain": "spendesk.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://spendesk.com/careers/",
+      "https://spendesk.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Payhawk",
+    "domain": "payhawk.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://payhawk.com/careers/",
+      "https://payhawk.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Zilch",
+    "domain": "zilch.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://zilch.com/careers/",
+      "https://zilch.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Monese",
+    "domain": "monese.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://monese.com/careers/",
+      "https://monese.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Taptap Send",
+    "domain": "taptapsend.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://taptapsend.com/careers/",
+      "https://taptapsend.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Remitly",
+    "domain": "remitly.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://remitly.com/careers/",
+      "https://remitly.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Zepz",
+    "domain": "zepz.io",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://zepz.io/careers/",
+      "https://zepz.io/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "MoneyGram",
+    "domain": "moneygram.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://moneygram.com/careers/",
+      "https://moneygram.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "ClearScore",
+    "domain": "clearscore.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://clearscore.com/careers/",
+      "https://clearscore.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Experian",
+    "domain": "experian.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://experian.com/careers/",
+      "https://experian.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "Equifax",
+    "domain": "equifax.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://equifax.com/careers/",
+      "https://equifax.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  },
+  {
+    "company": "TransUnion",
+    "domain": "transunion.com",
+    "sector": "fintech",
+    "careerCandidates": [
+      "https://transunion.com/careers/",
+      "https://transunion.com/jobs/"
+    ],
+    "londonTeam": "candidate, requires live vacancy evidence",
+    "validation": "pending"
+  }
+]

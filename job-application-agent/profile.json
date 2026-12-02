@@ -1,0 +1,346 @@
+{
+  "name": "Essé Ogbaran",
+  "rightToWork": "Irish citizen with full UK right to work. No visa sponsorship required.",
+  "search": {
+    "titles": [
+      "frontend engineer",
+      "frontend developer",
+      "react engineer",
+      "react developer",
+      "angular engineer",
+      "angular developer",
+      "full stack engineer",
+      "full stack developer",
+      "backend engineer",
+      "backend developer",
+      "java engineer",
+      "java developer",
+      "ui engineer",
+      "design systems engineer",
+      "software engineer ai products",
+      "ai engineer",
+      "ai software engineer",
+      "product engineer",
+      "software engineer",
+      "software developer"
+    ],
+    "excludeTitles": [
+      "intern",
+      "internship",
+      "apprentice",
+      "new grad",
+      "manager",
+      "director",
+      "research scientist",
+      "embedded",
+      "firmware",
+      "android",
+      "ios",
+      "site reliability"
+    ],
+    "locations": [
+      "London",
+      "Greater London",
+      "Remote UK",
+      "Remote United Kingdom",
+      "Remote Great Britain"
+    ],
+    "skills": [
+      "TypeScript",
+      "JavaScript",
+      "Angular",
+      "React",
+      "NgRx",
+      "RxJS",
+      "Storybook",
+      "Node.js",
+      "Spring Boot",
+      "Python",
+      "GraphQL",
+      "accessibility",
+      "WCAG",
+      "design system",
+      "design systems",
+      "Kafka",
+      "MongoDB",
+      "Jest",
+      "Cypress",
+      "Java",
+      "REST API",
+      "REST APIs",
+      "microservices",
+      "CI/CD",
+      "automated testing",
+      "performance",
+      "AI-assisted development",
+      "workflow automation"
+    ],
+    "boards": [
+      {
+        "provider": "greenhouse",
+        "token": "monzo",
+        "company": "Monzo"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "affirm",
+        "company": "Affirm"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "stripe",
+        "company": "Stripe"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "deliveroo",
+        "company": "Deliveroo"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "gocardless",
+        "company": "GoCardless"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "sumup",
+        "company": "SumUp"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "datadog",
+        "company": "Datadog"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "elastic",
+        "company": "Elastic"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "canonical",
+        "company": "Canonical"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "cloudflare",
+        "company": "Cloudflare"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "grafanalabs",
+        "company": "Grafana Labs"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "intercom",
+        "company": "Intercom"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "reddit",
+        "company": "Reddit"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "discord",
+        "company": "Discord"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "okta",
+        "company": "Okta"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "samsara",
+        "company": "Samsara"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "twilio",
+        "company": "Twilio"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "anthropic",
+        "company": "Anthropic"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "hubspotjobs",
+        "company": "HubSpot"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "contentful",
+        "company": "Contentful"
+      },
+      {
+        "provider": "greenhouse",
+        "token": "klaviyo",
+        "company": "Klaviyo"
+      },
+      {
+        "provider": "lever",
+        "token": "spotify",
+        "company": "Spotify"
+      },
+      {
+        "provider": "lever",
+        "token": "palantir",
+        "company": "Palantir"
+      },
+      {
+        "provider": "lever",
+        "token": "veeva",
+        "company": "Veeva"
+      },
+      {
+        "provider": "ashby",
+        "token": "elevenlabs",
+        "company": "ElevenLabs"
+      },
+      {
+        "provider": "ashby",
+        "token": "synthesia",
+        "company": "Synthesia"
+      },
+      {
+        "provider": "ashby",
+        "token": "multiverse",
+        "company": "Multiverse"
+      },
+      {
+        "provider": "ashby",
+        "token": "linear",
+        "company": "Linear"
+      },
+      {
+        "provider": "ashby",
+        "token": "hightouch",
+        "company": "Hightouch"
+      }
+    ],
+    "manualSources": {
+      "Workday — Mastercard": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+      "Workday — Autodesk": "https://autodesk.wd1.myworkdayjobs.com/Ext",
+      "LinkedIn Jobs": "https://www.linkedin.com/jobs/",
+      "Indeed UK": "https://uk.indeed.com/",
+      "Cord": "https://cord.com/",
+      "Welcome to the Jungle": "https://www.welcometothejungle.com/en/jobs"
+    },
+    "discoverySeeds": [
+      {
+        "url": "https://wise.jobs/",
+        "company": "Wise"
+      },
+      {
+        "url": "https://www.revolut.com/careers/",
+        "company": "Revolut"
+      },
+      {
+        "url": "https://monzo.com/careers/",
+        "company": "Monzo"
+      },
+      {
+        "url": "https://stripe.com/jobs",
+        "company": "Stripe"
+      },
+      {
+        "url": "https://www.synthesia.io/careers",
+        "company": "Synthesia"
+      },
+      {
+        "url": "https://elevenlabs.io/careers",
+        "company": "ElevenLabs"
+      },
+      {
+        "url": "https://atomico.com/companies",
+        "company": "Atomico portfolio"
+      },
+      {
+        "url": "https://www.indexventures.com/companies/",
+        "company": "Index Ventures portfolio"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "rbc-investments-ui",
+      "role": "Senior Software Engineer, RBC Investments (2026)",
+      "text": "Delivered Angular and React customer journeys and Java/Spring Boot REST APIs for investment experiences.",
+      "skills": [
+        "Angular",
+        "React",
+        "TypeScript",
+        "Java",
+        "Spring Boot",
+        "REST API"
+      ]
+    },
+    {
+      "id": "rbc-investments-services",
+      "role": "Senior Software Engineer, RBC Investments (2026)",
+      "text": "Designed and deployed contract-first Spring Boot REST APIs for tax-savings calculations and returning-user state, and mapped third-party responses to internal DTOs and MongoDB models.",
+      "skills": [
+        "Java",
+        "Spring Boot",
+        "REST API",
+        "MongoDB"
+      ]
+    },
+    {
+      "id": "rbc-investments-events",
+      "role": "Senior Software Engineer, RBC Investments (2026)",
+      "text": "Designed asynchronous Kafka event publishers for eligibility and investment-document services to keep publishing off the customer-facing critical path.",
+      "skills": [
+        "Kafka",
+        "Java"
+      ]
+    },
+    {
+      "id": "rbc-investments-testing",
+      "role": "Senior Software Engineer, RBC Investments (2026)",
+      "text": "Expanded automated coverage for investment onboarding and webhook handling using Jest, Cypress, Mockito, and WireMock.",
+      "skills": [
+        "Jest",
+        "Cypress",
+        "Java"
+      ]
+    },
+    {
+      "id": "rbc-investments-mobile",
+      "role": "Frontend Developer, RBC Investments Mobile (2025)",
+      "text": "Led an Angular modernization of the Investments Mobile Menu and partnered with backend teams on shared GraphQL integration patterns.",
+      "skills": [
+        "Angular",
+        "TypeScript",
+        "GraphQL"
+      ]
+    },
+    {
+      "id": "rbc-design-system",
+      "role": "Frontend Developer, RBC RIG Design System (2025)",
+      "text": "Developed accessible Angular and React design system components for 7,000+ enterprise developers and led onboarding through Storybook.",
+      "skills": [
+        "Angular",
+        "React",
+        "TypeScript",
+        "accessibility",
+        "design system",
+        "Storybook"
+      ]
+    },
+    {
+      "id": "rbc-home-equity",
+      "role": "Frontend Developer, RBC Home Equity Tools (2023–2025)",
+      "text": "Built a React and Node.js mortgage renewal app that increased conversion by 40% and reduced load time by 30% through code splitting, caching, and lazy loading.",
+      "skills": [
+        "React",
+        "Node.js",
+        "GraphQL"
+      ]
+    }
+  ]
+}
