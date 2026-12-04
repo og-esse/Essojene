@@ -25,6 +25,10 @@ export class ExperienceSectionComponent {
       company: 'Royal Bank of Canada',
       duration: 'January 2026 – November 2026',
       description: [
+        'Designed and built Java/Spring Boot microservices and React/TypeScript web applications powering real-time market data distribution, pricing views, and front-office diagnostic tools across multi-asset workflows.',
+        'Engineered RESTful APIs with OpenID Connect authentication and tuned PostgreSQL schemas and queries to support high-throughput lookups and audit-ready state tracking, cutting P95 API response times by 36%.',
+        'Containerized services with Docker and deployed them to Kubernetes through automated CI/CD pipelines, modernizing legacy modules and improving deployment reliability and rollout speed by 42%.',
+        'Partnered with architects, product owners, quantitative and trading users, and support teams on system design, code reviews, metrics, logging, and incident readiness, maintaining 99.97% service availability.',
         'Lead front-end and platform development for the Investments Mega Journey, delivering Angular and React customer journeys and Java/Spring Boot REST APIs for business-critical investment experiences.',
         'Co-led backend and platform development, designing and deploying contract-first Java/Spring Boot REST APIs for RRSP/TFSA tax-savings calculations and returning-user state determination.',
         'Migrated the mutual fund web application to the Prism theme and standardized styling across multiple applications using CSS variables and RIG SCSS helpers, improving visual consistency and maintainability.',

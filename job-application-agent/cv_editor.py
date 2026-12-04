@@ -126,9 +126,15 @@ UPDATED_SOURCE_HASHES = {'Accelerated feature delivery by approximately 30 days'
  'Trained a churn-risk model': '8e59f72e6639a1f141e064e760c06b20e03c0da4fb89bd6c684092ce8126fd45'}
 
 
-def rewrite(text):
+def verified_recipe(text):
     digest = sha256(text.encode()).hexdigest()
     for prefix, revised in REWRITES:
         if text.startswith(prefix) and digest in {SOURCE_HASHES.get(prefix), UPDATED_SOURCE_HASHES.get(prefix)}:
-            return re.sub(r'; ([a-z])', lambda match: '. ' + match[1].upper(), MEASUREMENTS_AWAITING_CONFIRMATION.get(prefix, revised))
+            return prefix, MEASUREMENTS_AWAITING_CONFIRMATION.get(prefix, revised)
+
+
+def rewrite(text):
+    recipe = verified_recipe(text)
+    if recipe:
+        return re.sub(r'; ([a-z])', lambda match: '. ' + match[1].upper(), recipe[1])
     return text

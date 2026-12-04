@@ -2,9 +2,11 @@ import copy
 import json
 import re
 import sys
+from datetime import datetime
 from xml.dom import minidom
 from zipfile import ZipFile
 from cv_editor import rewrite
+from resume_coach import coach_bullets, matches, search_text
 
 
 WORD = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -17,14 +19,6 @@ def elements(node, name):
 def paragraph_text(paragraph):
     return ''.join(child.data for node in elements(paragraph, 't')
                    for child in node.childNodes if child.nodeType == child.TEXT_NODE)
-
-
-def search_text(text):
-    return ' ' + re.sub(r'[^\w+#]+', ' ', text.casefold()).strip() + ' '
-
-
-def matches(text, terms):
-    return sum(weight for term, weight in terms.items() if term in search_text(text))
 
 
 def source_texts(paragraphs):
@@ -108,12 +102,37 @@ def emphasise(text, terms):
                    if weight >= 3 and term.strip() and re.search(r'(?<!\w)' + re.escape(term.strip()) + r'(?!\w)', text, re.I)]
     if not highlights:
         return [(text, False)]
-    pattern = re.compile('(' + '|'.join(re.escape(value) for value in highlights[:3]) + ')', re.I)
+    pattern = re.compile('(' + '|'.join(re.escape(value) for value in highlights[:2]) + ')', re.I)
     return [(part, index % 2 == 1) for index, part in enumerate(pattern.split(text))]
 
 
-def rewrite_summary(paragraph, settings, full_text, evidence, terms):
+def rewrite_summary(paragraph, settings, full_text, evidence, terms, employment):
     focus = settings['focus']
+    if settings.get('operational') or focus in {'software', 'backend'}:
+        experience = ' '.join(evidence)
+        months = set()
+        for role in employment:
+            if not re.match(r'^(?:Senior )?Software Engineer, Royal Bank of Canada', role):
+                continue
+            for start, end in re.findall(r'([A-Za-z]{3} \d{4})\s*[–-]\s*([A-Za-z]{3} \d{4}|Present)', role):
+                dates = [datetime.strptime(value, '%b %Y') if value != 'Present' else datetime.now() for value in [start, end]]
+                first, last = [12 * date.year + date.month for date in dates]
+                months.update(range(first, last + 1))
+        years = len(months) // 12
+        years_text = f'{years}+ years of ' if years else ''
+        domain = 'enterprise banking ' if 'royal bank of canada' in full_text.casefold() else ''
+        strengths = []
+        for signal, label in [(r'Kafka|microservices', 'event-driven and distributed systems'),
+                              (r'Splunk|Dynatrace|monitoring|observability', 'production monitoring'),
+                              (r'CI/CD|automati|tooling', 'engineering automation'),
+                              (r'resilience|retries|root.cause|incident', 'service reliability')]:
+            if re.search(signal, experience, re.I):
+                strengths.append(label)
+        sentence = f' with {years_text}experience building and supporting {domain}software.'
+        if strengths:
+            sentence += ' Experience spans ' + ', '.join(strengths[:-1]) + (' and ' if len(strengths) > 1 else '') + strengths[-1] + '.'
+        write_runs(paragraph, [('Software engineer', True), (sentence, False)])
+        return
     focus_lines = {
         'react': ('frontend engineering', 'React and TypeScript', 'reusable components and accessible design systems'),
         'angular': ('frontend engineering', 'Angular, TypeScript, RxJS and NgRx', 'accessible enterprise applications and reactive state management'),
@@ -153,6 +172,17 @@ def rewrite_summary(paragraph, settings, full_text, evidence, terms):
                            ('. ', False), *emphasise(achievement, terms)])
 
 
+def infrastructure_skills(skills, evidence, compact):
+    groups = {
+        'Engineering & delivery': ['Python', 'Go', 'Java', 'Spring Boot', 'Docker', 'Kubernetes', 'Jenkins', 'GitHub Actions', 'Azure DevOps', 'CI/CD', 'AWS', 'GCP', 'Terraform'],
+        'Distributed systems & data': ['Apache Kafka', 'microservices', 'REST', 'PostgreSQL', 'MongoDB', 'MySQL', 'HashiCorp Vault'],
+        'Observability & testing': ['Splunk', 'Dynatrace', 'Prometheus', 'OpenTelemetry', 'Grafana', 'Mockito', 'WireMock', 'JaCoCo', 'pytest'],
+    }
+    available = search_text(' '.join(skills + evidence))
+    return [(category, [item for item in candidates if search_text(item) in available][:(8 if compact < 2 else 6)])
+            for category, candidates in groups.items()]
+
+
 
 def heading_marker(paragraph):
     value = paragraph_text(paragraph).strip().casefold()
@@ -162,31 +192,11 @@ def heading_marker(paragraph):
         return 'skills'
     if value.startswith('education'):
         return 'education'
-    if value.startswith('selected technical projects'):
+    if value.startswith('selected technical projects') or value == 'projects':
         return 'projects'
     if value.startswith('independent product'):
         return 'product'
     return ''
-
-
-def select_distinct(records, count, terms):
-    ranked = sorted(records, key=lambda item: -(matches(item['text'], terms) +
-                    matches(item['context'], terms) * 0.25 +
-                    (0.8 if re.search(r'\d+(?:%|[KM]\+)|ahead of schedule', item['text']) else 0)))
-    selected = []
-    for item in ranked:
-        if any(item['text'].startswith(prefix) for prefix in ['Improved the customer journey, increasing engagement', 'Designed and shipped interactive applications and games']):
-            continue
-        if matches(item['text'], terms) + matches(item['context'], terms) == 0:
-            continue
-        words = set(search_text(item['text']).split())
-        if any(len(words & set(search_text(existing['text']).split())) /
-               max(1, len(words | set(search_text(existing['text']).split()))) > 0.6 for existing in selected):
-            continue
-        selected.append(item)
-        if len(selected) == count:
-            break
-    return selected
 
 
 def clean_paragraph(paragraph):
@@ -244,28 +254,37 @@ def build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms):
     compact = settings['compact']
     extra = settings.get('extra', 0)
     focus = settings['focus']
-    founder_relevant = focus == 'fullstack' or settings.get('commerce', False) or settings.get('startup', False)
-    project_relevant = focus == 'ai' or settings.get('quantitative', False)
+    operational = settings.get('operational', False)
+    project_relevant = focus == 'ai' or settings.get('quantitative', False) or (operational and compact < 2)
+
+    def prepare_bullets(records, count):
+        evidence = [(record['text'], record['context']) for record in records]
+        return [(records[index], final, generated) for index, final, generated in
+                coach_bullets(settings.get('posting', {}), evidence, count, terms, settings.get('generatedBullets'))]
+
     selected_jobs = []
     for key, job in employment.items():
         if key.startswith('Senior Software Engineer'):
             count = (5, 4, 3)[compact] + (extra + 1) // 2
         elif key.startswith('Software Engineer'):
             count = (3, 3, 2)[compact] + extra // 2
-        elif key.startswith('Founding Software Engineer') and founder_relevant:
-            count = (2, 2, 1)[compact] + extra // 4
+        elif operational and extra >= 3 and key.startswith(('Automations Analyst', 'Technical Systems Analyst')):
+            count = 1
         else:
             continue
-        records = select_distinct(job['records'], count, terms)
-        if records:
-            selected_jobs.append((job['heading'], records))
+        if operational:
+            count = min(count, 6 if key.startswith('Senior Software Engineer') else 3)
+        bullets = prepare_bullets(job['records'], count)
+        if bullets:
+            selected_jobs.append((job['heading'], bullets))
     selected_projects = []
     if project_relevant:
         ranked = sorted(projects.values(), key=lambda project: -matches(paragraph_text(project['heading']), terms))
-        for project in ranked[:1]:
-            records = select_distinct(project['records'], (2, 1, 1)[compact] + extra // 5, terms)
-            if records:
-                selected_projects.append((project['heading'], records))
+        for project in ranked if operational else ranked[:1]:
+            bullets = prepare_bullets(project['records'], 1 if operational else (2, 1, 1)[compact] + extra // 5)
+            if bullets:
+                selected_projects.append((project['heading'], bullets))
+                break
 
     skill_groups = []
     for paragraph in skills:
@@ -281,7 +300,13 @@ def build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms):
             skill_groups.append((sum(score for score, _ in relevant), paragraph, category,
                                  [item for _, item in relevant[:(5 if compact == 0 else 4) + extra // 3]]))
     skill_groups.sort(key=lambda group: -group[0])
-    skill_groups = skill_groups[:3]
+    source_skills = source_texts(skills)
+    if operational:
+        evidence = [rewrite(record['text']) for owner, job in employment.items() if not owner.startswith('Founding')
+                    for record in job['records']]
+        skill_groups = [(0, skills[0], category, items) for category, items in infrastructure_skills(source_skills, evidence, compact) if items]
+    else:
+        skill_groups = skill_groups[:3]
 
     full_text = ' '.join(source_texts(paragraphs))
     original_nodes = list(body.childNodes)
@@ -317,31 +342,30 @@ def build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms):
     append(headings['experience'])
     rewrites = []
     selections = []
-    for heading, records in selected_jobs:
-        append(heading)
-        for record in records:
+
+    def append_bullets(bullets):
+        for record, final, generated in bullets:
             node = append(record['node'])
-            revised = rewrite(record['text'])
-            write_runs(node, emphasise(revised, terms))
-            rewrites.append({'source': record['text'], 'final': paragraph_text(node).strip()})
+            write_runs(node, emphasise(final, terms))
+            rewrites.append({'source': record['text'], 'final': paragraph_text(node).strip(), 'generated': generated})
             selections.append({'employment': record['owner'], 'context': record['context'], 'source': record['text']})
+
+    for heading, bullets in selected_jobs:
+        append(heading)
+        append_bullets(bullets)
     education = append(headings['education'])
     write_runs(education, [('EDUCATION', False)])
     append(degree)
     if selected_projects:
         project_heading = append(headings['projects'])
         write_runs(project_heading, [('PROJECTS', False)])
-        for heading, records in selected_projects:
+        for heading, bullets in selected_projects:
             node = append(heading)
             # Project titles are ordinary paragraphs, with no nested section hierarchy.
             for style in elements(node, 'pStyle'):
                 style.setAttributeNS(WORD, 'w:val', 'Normal')
-            for record in records:
-                node = append(record['node'])
-                write_runs(node, emphasise(rewrite(record['text']), terms))
-                rewrites.append({'source': record['text'], 'final': paragraph_text(node).strip()})
-                selections.append({'employment': record['owner'], 'context': record['context'], 'source': record['text']})
-    rewrite_summary(summary_node, settings, full_text, [item['final'] for item in rewrites], terms)
+            append_bullets(bullets)
+    rewrite_summary(summary_node, settings, full_text, [rewrite(item['source']) for item in rewrites], terms, employment)
     if section_properties:
         for footer in elements(section_properties, 'footerReference'):
             section_properties.removeChild(footer)
@@ -354,10 +378,10 @@ def build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms):
             props = properties[0] if properties else paragraph.insertBefore(doc.createElementNS(WORD, 'w:pPr'), paragraph.firstChild)
             props.appendChild(doc.createElementNS(WORD, 'w:keepNext'))
     return {'rewrites': rewrites, 'selections': selections, 'skills': [category for _, _, category, _ in skill_groups],
+            'summary': paragraph_text(summary_node).strip(), 'sourceSkills': source_skills,
             'founderIncluded': any(paragraph_text(heading).startswith('Founding') for heading, _ in selected_jobs),
             'projectsIncluded': bool(selected_projects), 'compact': compact,
-            'secondPageEvidence': ['Relevant independent product delivery'] * bool(founder_relevant) +
-                                  ['Relevant technical proof of concept'] * bool(selected_projects)}
+            'secondPageEvidence': ['Relevant technical proof of concept'] * bool(selected_projects and not operational)}
 
 
 def remove_private_material(document):
@@ -375,17 +399,25 @@ def remove_private_material(document):
                 body.removeChild(node)
 
 
-def extract_evidence(source):
+def extract_evidence(source, experience_only=False):
     with ZipFile(source) as master:
         document = minidom.parseString(master.read('word/document.xml'))
         remove_private_material(document)
         bullet_ids = bullet_numbers(master)
         preceding = ''
+        section = ''
         records = []
         for paragraph in elements(document, 'p'):
             text = paragraph_text(paragraph).strip()
             if not text:
                 continue
+            if experience_only:
+                level = heading_level(paragraph)
+                if level == 1:
+                    section = heading_marker(paragraph)
+                    preceding = ''
+                if section not in {'experience', 'projects'}:
+                    continue
             if is_bullet(paragraph, bullet_ids):
                 bullet = text.lstrip('•▪◦ ')
                 if bullet.startswith(('Improved the customer journey, increasing engagement', 'Designed and shipped interactive applications and games')):
@@ -393,7 +425,7 @@ def extract_evidence(source):
                 if len(bullet.split()) >= 6 and not re.search(r'@|https?://', bullet):
                     role = preceding if preceding and len(preceding) <= 150 and not re.search(r'@|https?://', preceding) else 'Master CV'
                     records.append({'role': role, 'text': rewrite(bullet)})
-            else:
+            elif not experience_only or level in {2, 3}:
                 preceding = text
         return records
 
@@ -526,6 +558,9 @@ def tailor(source, output, settings):
         final_text = '\n'.join(source_texts(elements(body, 'p')))
         if not re.search(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}', final_text):
             raise ValueError('The tailored CV is missing an email contact.')
+        exported_paragraphs = set(final_text.splitlines())
+        if any(item['final'].replace('—', '–') not in exported_paragraphs for item in rewrites):
+            raise ValueError('A selected resume bullet is missing from the formatted Word document.')
         print(json.dumps({**selection, 'hyperlinks': hyperlinks, 'rewrites': rewrites, 'text': '\n'.join(source_texts(elements(body, 'p'))),
                           'bullets': source_texts([node for node in elements(body, 'p') if is_bullet(node, bullet_ids)])}))
 
@@ -533,7 +568,7 @@ def tailor(source, output, settings):
 if __name__ == '__main__':
     try:
         if sys.argv[1] == '--extract':
-            print(json.dumps(extract_evidence(sys.argv[2])))
+            print(json.dumps(extract_evidence(sys.argv[2], '--experience-only' in sys.argv[3:])))
         else:
             tailor(sys.argv[1], sys.argv[2], json.load(sys.stdin))
     except (OSError, ValueError, KeyError, IndexError) as error:

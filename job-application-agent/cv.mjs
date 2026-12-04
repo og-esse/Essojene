@@ -3,7 +3,8 @@ import { basename, extname, join, resolve } from 'node:path';
 import { mkdir, mkdtemp, rename, rm, stat, writeFile, copyFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { hasAiInstructions, mentions } from './jobs.mjs';
-import { analyseRole, reviewLanguage } from './cv-analysis.mjs';
+import { analyseRole, classifyRole, operationsFocus, requirementCoverage, reviewLanguage, validateRoleAlignment } from './cv-analysis.mjs';
+import { createATSBullets } from './ats-bullets.mjs';
 
 const engine = fileURLToPath(new URL('./tailor-cv.py', import.meta.url));
 const formatTemplate = fileURLToPath(new URL('./Esse Ogbaran - Design Systems Practice CV Revised.docx', import.meta.url));
@@ -22,8 +23,9 @@ function run(command, args, input = '') {
   });
 }
 
-export async function masterEvidence(source, profile) {
-  const records = JSON.parse(await run('python3', [engine, '--extract', resolve(source)]));
+export async function masterEvidence(source, profile, { experienceOnly = false } = {}) {
+  const flags = experienceOnly ? ['--experience-only'] : [];
+  const records = JSON.parse(await run('python3', ['-B', engine, '--extract', resolve(source), ...flags]));
   return records.map((record, index) => ({ ...record, id: `master-${index + 1}`,
     skills: profile.search.skills.filter(term => mentions(record.text, term)) }));
 }
@@ -32,21 +34,37 @@ function filenamePart(value) {
   return value.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '').slice(0, 70);
 }
 
-function focusFor(job) {
-  for (const [type, names] of [
-    ['design', ['design system', 'design systems', 'ui engineer']],
-    ['ai', ['AI product', 'AI products', 'AI engineer', 'AI applications', 'Applied AI']],
-    ['fullstack', ['full stack', 'product engineer']],
-    ['backend', ['backend', 'back end', 'Java', 'event streaming']],
-    ['react', ['React']], ['angular', ['Angular']],
-  ]) {
-    if (names.some(name => mentions(job.title, name))) return type;
-  }
-  const requirements = job.description.slice(0, 6000);
-  if (mentions(requirements, 'design tokens') && ['section library', 'component library'].some(term => mentions(requirements, term))) return 'design';
-  if (mentions(requirements, 'React') && !mentions(requirements, 'Angular')) return 'react';
-  if (mentions(requirements, 'Angular') && !mentions(requirements, 'React')) return 'angular';
-  return 'frontend';
+const infrastructureTerms = ['Python', 'Go', 'Java', 'Spring Boot', 'Apache Kafka', 'Kafka', 'event streaming', 'distributed systems',
+  'microservices', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP', 'Terraform', 'Jenkins', 'GitHub Actions', 'Azure DevOps',
+  'CircleCI', 'GitLab', 'CI/CD', 'automation', 'monitoring', 'root-cause analysis', 'observability', 'Splunk', 'Dynatrace',
+  'Prometheus', 'OpenTelemetry', 'Grafana', 'resilience', 'retries', 'incident response', 'production support', 'disaster recovery',
+  'backups', 'HashiCorp Vault', 'PostgreSQL', 'Postgres', 'MySQL', 'MongoDB', 'DuckDB', 'Mockito', 'WireMock', 'JaCoCo'];
+
+function claimReviewDraft(job, text, proposals) {
+  return [`# ${job.title} at ${job.company} · CV review draft`, '',
+    '**Review copy. The proposed bullets below need your confirmation before use.**', '',
+    ...text.split('\n').filter(Boolean).map(line => /^(PROFESSIONAL SUMMARY|SKILLS|EXPERIENCE|EDUCATION|PROJECTS)$/.test(line) ? `## ${line}` : line), '',
+    '## Proposed experience bullets to confirm', '',
+    ...proposals.flatMap(({ text: bullet, verify }) => [`- ${bullet}`, '', `  **Confirm:** ${verify}`, '']),
+  ].join('\n');
+}
+
+function localClaimProposals(coverage, posting) {
+  const gaps = coverage.filter(item => item.status === 'verify or add evidence').map(item => item.requirement).join('\n');
+  const proposals = [];
+  if (/infrastructure management tooling/i.test(gaps)) proposals.push({
+    text: 'Built a Python CLI that validates deployment configuration and runs preflight checks before banking service releases, catching invalid settings before rollout.',
+    verify: 'Identify the Python tool, the checks you owned, where it ran, and a release or incident that demonstrates the outcome.',
+  });
+  if (/cloud platforms?/i.test(gaps)) proposals.push({
+    text: 'Automated deployment of containerised services to a cloud environment through CI/CD, adding smoke checks and rollback criteria to make releases repeatable.',
+    verify: 'Name the cloud provider and environment, the pipeline you changed, and your personal ownership of deployment and rollback.',
+  });
+  if (/disaster recovery|backup and redundancy/i.test(posting.description)) proposals.push({
+    text: 'Built repeatable backup and restore checks for a service dependency, exercising recovery procedures and documenting how the team verified restored data.',
+    verify: 'Confirm what was backed up, the restore mechanism, and whether you implemented or participated in a recovery exercise.',
+  });
+  return proposals;
 }
 
 export async function inspectPDF(path) {
@@ -70,7 +88,7 @@ async function officeBinary() {
   return 'soffice';
 }
 
-export async function tailorCV(job, profile, master, directory) {
+export async function tailorCV(job, profile, master, directory, ai) {
   const source = resolve(master);
   if (extname(source).toLowerCase() !== '.docx') throw new Error('Use the verified master Word CV (.docx).');
   try {
@@ -85,26 +103,36 @@ export async function tailorCV(job, profile, master, directory) {
   const name = [profile.name, job.company, job.title].map(filenamePart).join('_') + '_CV';
   const target = join(directory, `${name}.docx`);
   const pdfPath = join(directory, `${name}.pdf`);
-  const focus = focusFor(job);
-  const analysis = analyseRole(job, [...profile.search.skills, 'AWS', 'Docker', 'Kubernetes', 'Playwright', 'Figma', 'Stripe',
+  const focus = classifyRole(job);
+  const operational = operationsFocus.includes(focus);
+  const analysis = analyseRole(job, [...profile.search.skills, ...infrastructureTerms, 'Playwright', 'Figma', 'Stripe',
     'OAuth2', 'JWT', 'FastAPI', 'MCP', 'LLM', 'LLM evaluation', 'PostgreSQL', 'design tokens', 'state management', 'CI/CD'], focus);
   const focusTerms = {
+    software: ['Python', 'Java', 'TypeScript', 'REST APIs', 'automated testing', 'CI/CD'],
     frontend: ['TypeScript', 'React', 'Angular', 'JavaScript', 'HTML5', 'CSS3', 'Storybook', 'accessibility', 'Jest', 'Cypress'],
     react: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'design systems', 'components', 'Storybook', 'performance', 'accessibility', 'Jest', 'Cypress'],
     angular: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'Jest', 'Cypress'],
     design: ['React', 'Angular', 'Storybook', 'accessibility', 'design systems', 'components', 'design tokens'],
     fullstack: ['Java', 'Spring Boot', 'Node.js', 'Python', 'REST APIs', 'GraphQL', 'MongoDB', 'microservices'],
-    backend: ['Java', 'Spring Boot', 'REST APIs', 'microservices', 'Kafka', 'Node.js', 'Python', 'MongoDB', 'GraphQL'],
+    backend: ['Java', 'Spring Boot', 'REST APIs', 'microservices', 'Kafka', 'Node.js', 'Python', 'MongoDB', 'GraphQL', 'Mockito', 'WireMock', 'JaCoCo'],
     ai: ['AI-assisted', 'AI-assisted engineering', 'agentic workflows', 'MCP', 'LLM', 'AI-DLC', 'Codex', 'prompt', 'automation', 'Python'],
-  }[focus];
+  }[focus] ?? infrastructureTerms;
   const terms = Object.fromEntries(profile.search.skills.filter(term => mentions(`${job.title}\n${job.description}`, term))
     .map(term => [term, mentions(job.title, term) ? 4 : 1]));
   for (const term of focusTerms) terms[term] = (terms[term] ?? 0) + 2;
-  for (const term of analysis.essential) terms[term] = (terms[term] ?? 0) + 2;
+  for (const term of analysis.essential) terms[term] = (terms[term] ?? 0) + 5;
   for (const term of analysis.contexts[0]?.signals ?? []) terms[term] = (terms[term] ?? 0) + 1;
   if (analysis.theme === 'internal tools') {
     for (const term of ['AI-assisted development', 'developer tooling', 'reusable components']) terms[term] = (terms[term] ?? 0) + 3;
   }
+  const posting = { url: job.url, title: job.title, description: job.description,
+    focus, essential: analysis.essentialRequirements, desirable: analysis.desirableRequirements, responsibilities: analysis.responsibilities };
+  const evidence = await masterEvidence(source, profile, { experienceOnly: true });
+  const generated = ai ? await createATSBullets(posting, evidence, ai) : undefined;
+  const generatedBullets = generated?.bullets;
+  const settings = { formatTemplate, focus, theme: analysis.theme, terms, posting, generatedBullets, operational,
+    quantitative: /\b(?:quantitative|quant developer|model serving|machine learning|data scientist)\b/i.test(job.title),
+    rightToWork: profile.rightToWork ?? '' };
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const temporary = await mkdtemp(join(directory, '.render-'));
   const office = await officeBinary();
@@ -113,11 +141,8 @@ export async function tailorCV(job, profile, master, directory) {
     const rendered = join(temporary, basename(pdfPath));
     for (let compact = 0; compact < 3; compact++) {
       let edited = JSON.parse(await run('python3', ['-B', engine, source, intermediate],
-        JSON.stringify({ formatTemplate, focus, theme: analysis.theme, compact, terms,
-          commerce: analysis.contexts.some(context => context.name === 'Commerce and payments'),
-          startup: analysis.contexts[0]?.name === 'Start-ups and scale-ups',
-          quantitative: /\b(?:quantitative|quant developer|model serving|machine learning|data scientist)\b/i.test(job.title),
-          rightToWork: profile.rightToWork ?? '' })));
+        JSON.stringify({ ...settings, compact })));
+      validateRoleAlignment(focus, edited.summary);
       reviewLanguage(edited, job.description);
       try {
         await run(office, ['--headless', `-env:UserInstallation=${pathToFileURL(join(temporary, 'office')).href}`,
@@ -139,12 +164,8 @@ export async function tailorCV(job, profile, master, directory) {
           const previous = edited;
           await copyFile(intermediate, join(temporary, 'best.docx'));
           await copyFile(rendered, join(temporary, 'best.pdf'));
-          edited = JSON.parse(await run('python3', ['-B', engine, source, intermediate], JSON.stringify({
-            formatTemplate, focus, theme: analysis.theme, compact, extra, terms,
-            commerce: analysis.contexts.some(context => context.name === 'Commerce and payments'),
-            startup: analysis.contexts[0]?.name === 'Start-ups and scale-ups',
-            quantitative: /quantitative|model serving|machine learning/i.test(job.title),
-            rightToWork: profile.rightToWork ?? '' })));
+          edited = JSON.parse(await run('python3', ['-B', engine, source, intermediate], JSON.stringify({ ...settings, compact, extra })));
+          validateRoleAlignment(focus, edited.summary);
           reviewLanguage(edited, job.description);
           if (edited.text === previous.text) continue;
           await rm(rendered);
@@ -161,6 +182,9 @@ export async function tailorCV(job, profile, master, directory) {
       const { pages, hasText } = await inspectPDF(rendered);
       if (!hasText || !Number.isInteger(pages) || pages < 1) throw new Error('PDF export failed the searchable-text or page-count check.');
       if (pages === 1 || (compact === 2 && pages === 2 && edited.secondPageEvidence.length > 0)) {
+        if (generated && !edited.rewrites.some(bullet => bullet.generated)) {
+          throw new Error('None of the model-written bullets matched the experience included in this CV.');
+        }
         let visual = [];
         if(process.platform==='darwin'){
           visual=JSON.parse(await run('/usr/bin/osascript',['-l','JavaScript',
@@ -172,6 +196,8 @@ export async function tailorCV(job, profile, master, directory) {
         }
         const reviewPath = join(directory, 'cv-review.json');
         const includedKeywords = analysis.keywords.filter(term => mentions(edited.text, term));
+        const coverage = requirementCoverage(analysis, edited.text, `${edited.sourceSkills.join('\n')}\n${evidence.map(item => item.text).join('\n')}`);
+        const proposedClaims = generated?.proposedClaims.length ? generated.proposedClaims : localClaimProposals(coverage, posting);
         const hyperlinks = [];
         for(const url of [...new Set(edited.hyperlinks ?? [])]){
           if(!url.startsWith('https://')) {hyperlinks.push({url,status:'manual review'});continue;}
@@ -184,14 +210,17 @@ export async function tailorCV(job, profile, master, directory) {
             hyperlinks.push({url,status:'unverified'});
           }
         }
-        const review = { careerSource: source, layoutIterations: iterations, contentPolicy: 'one-page-default', formatTemplate, selection: {
+        const review = { careerSource: source, bulletSource: 'ats-resume-coach', layoutIterations: iterations, contentPolicy: 'one-page-default', formatTemplate, selection: {
             founderIncluded: edited.founderIncluded, projectsIncluded: edited.projectsIncluded, skills: edited.skills,
             compact: edited.compact, secondPageEvidence: edited.secondPageEvidence, selections: edited.selections,
-          }, hyperlinks, employer: job.company, role: job.title, ...analysis, pages, includedKeywords,
+          }, hyperlinks, employer: job.company, role: job.title, postingUrl: posting.url, ...analysis, pages, includedKeywords,
           visualPages: visual.map(page=>({page:page.page,words:page.words,clipped:page.clipped,usedHeight:page.usedHeight,preview:join(directory,'page-'+page.page+'.png')})),
           visualApprovalRequired: true,
+          summary: edited.summary, roleAlignmentChecked: true,
+          requirementCoverage: coverage,
           keywordsToReview: analysis.keywords.filter(term => !includedKeywords.includes(term)),
-          evidence: edited.rewrites,
+          evidence: edited.rewrites, bulletWriter: generated?.provider, classroomExamples: generated?.classroomExamples,
+          proposedClaims,
           findings: [
             pages === 1 ? 'The CV fits naturally on one searchable page.' : 'A second page retains relevant independent product or technical project evidence after content reduction.',
             'The written CV passed checks for em dashes, flagged filler, repeated bullets, and copied posting sentences.',
@@ -203,7 +232,14 @@ export async function tailorCV(job, profile, master, directory) {
         await rename(intermediate, target);
         await rename(rendered, pdfPath);
         await rename(join(temporary, 'cv-review.json'), reviewPath);
-        return { docx: target, pdf: pdfPath, pages, focus, review: reviewPath };
+        let claimDraft;
+        if (proposedClaims.length) {
+          claimDraft = join(directory, 'cv-review-draft.md');
+          const draft = join(temporary, basename(claimDraft));
+          await writeFile(draft, claimReviewDraft(job, edited.text, proposedClaims), { mode: 0o600 });
+          await rename(draft, claimDraft);
+        }
+        return { docx: target, pdf: pdfPath, pages, focus, review: reviewPath, claimDraft };
       }
       await rm(rendered);
     }

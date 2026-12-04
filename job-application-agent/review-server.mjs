@@ -1,15 +1,16 @@
 import { londonLocation } from './operations.mjs';
 import { greenhousePosting } from './apply.mjs';
 import { assess } from './jobs.mjs';
+import { hasCurrentRoleAlignment } from './cv-analysis.mjs';
 import { createServer } from 'node:http';
 import { randomBytes, createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const store = process.env.JOB_AGENT_DIR ?? join(root, '.applications');
+const store = resolve(process.env.JOB_AGENT_DIR || join(root, '.applications'));
 
 async function optional(path) {
   try { return JSON.parse(await readFile(path, 'utf8')); }
@@ -18,7 +19,9 @@ async function optional(path) {
 
 function command(args, onOutput) {
   return new Promise(resolve => {
-    const proc = spawn(process.execPath, [join(root, 'agent.mjs'), ...args], { cwd: root });
+    const proc = spawn(process.execPath, [join(root, 'agent.mjs'), ...args], {
+      cwd: root, env: { ...process.env, JOB_AGENT_DIR: store },
+    });
     let output = '';
     const receive = chunk => {
       output = (output + chunk).slice(-30000);
@@ -34,7 +37,11 @@ function command(args, onOutput) {
 export async function applicationRecords() {
   const profile = await optional(join(root, 'profile.local.json')) ?? await optional(join(root, 'profile.json'));
   const rows = [];
-  for (const id of await readdir(store)) {
+  const entries = await readdir(store).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  for (const id of entries) {
     if (!/^[\w-]+$/.test(id)) continue;
     const job = await optional(join(store, id, 'job.json'));
     if (!job || !londonLocation(job)) continue;
@@ -48,7 +55,7 @@ export async function applicationRecords() {
     const review = cv?.review ? await optional(cv.review) : null;
     const currentStatus = status ?? ownStatus;
     let currentFiles = false;
-    if (cv?.pdfHash && packet?.pdfHash === cv.pdfHash) {
+    if (cv?.pdfHash && packet?.pdfHash === cv.pdfHash && hasCurrentRoleAlignment(job, review)) {
       const bytes = await readFile(cv.pdf).catch(() => null);
       currentFiles = Boolean(bytes && createHash('sha256').update(bytes).digest('hex') === cv.pdfHash);
     }
@@ -89,6 +96,13 @@ export function createReviewServer({ commandRunner = command } = {}) {
         const id = url.searchParams.get('id');
         if (!/^[\w-]+$/.test(id ?? '')) throw new Error('Invalid job');
         const cv = await optional(join(store, id, 'cv.json'));
+        if (url.searchParams.get('kind') === 'draft') {
+          if (!cv?.claimDraft) throw new Error('Review draft missing');
+          res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+          res.setHeader('Content-Disposition', 'attachment; filename="cv-review-draft.md"');
+          res.end(await readFile(cv.claimDraft));
+          return;
+        }
         const word = url.searchParams.get('kind') === 'word';
         const path = word ? cv?.docx : cv?.pdf;
         if (!path) throw new Error('CV missing');
@@ -120,7 +134,11 @@ export function createReviewServer({ commandRunner = command } = {}) {
             break;
           case 'approve': commands = [['approve', ...ids]]; break;
           case 'refresh': commands = [['review', ...ids]]; break;
-          case 'prepare': commands = [['daily', '--limit', '15']]; break;
+          case 'prepare': commands = [['daily', '--limit', '15', '--ai-cv']]; break;
+          case 'prepare-cv':
+            if (ids.length !== 1) throw new Error('Select one job to prepare its CV');
+            commands = [['cv', ids[0], '--ai']];
+            break;
           case 'reject': commands = ids.map(id => ['status', id, 'skipped']); break;
           case 'answer': {
             if (ids.length !== 1 || typeof data.question !== 'string' || typeof data.value !== 'string') throw new Error('Provide an answer for one application');

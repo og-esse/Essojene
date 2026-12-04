@@ -25,7 +25,11 @@ Use the job ID from `scan`, `list`, or `import`. The `draft` command prints the 
 
 The agent uses `Esse_Ogbaran_Master_CV_Updated.docx` as the verified source. It keeps the Word template, contact links and formatting, selects and reorders relevant experience, and updates the summary from supported facts. Every application copy gets a matching PDF with selectable text and a verified maximum of two pages. Only that PDF is eligible for agent submission. The master and generated copies are ignored by Git.
 
-The CV editor ranks master evidence using the role, technical requirements, and industry signals from the posting. It rewrites verified accomplishments and builds the summary around relevant work. A separate pre-export check flags em dashes, listed filler phrases, duplicate bullets, and copied sentences from the posting. The private `cv-review.json` records the role analysis, covered keywords, gaps to review, and original wording for each rewritten bullet.
+During CV generation, the ATS resume coach uses the saved posting and eligible master CV evidence to select accomplishments and write the bullets. The application agent inserts the bullets into the Word CV and handles summary, formatting and PDF export. **Prepare CV** and **Update CV** send the posting and extracted experience to the configured OpenAI API to write original, role-specific bullets. If the API key is missing or the API returns HTTP 429, the coach uses the existing signed-in Codex session. From the CLI, add `--ai` to `cv` for the same mode.
+
+A pre-export check flags em dashes, listed filler phrases, duplicate bullets, and copied sentences from the posting. The private `cv-review.json` records the posting link, role analysis, keyword coverage and the coach's original-to-final bullet comparisons.
+
+The coach classifies the role before writing and prioritises essential requirements. Infrastructure, platform and DevOps CVs lead with relevant operations, reliability and distributed-systems evidence. **CV changes** shows the essential requirements against the final CV. When the coach suggests stronger claims that need your confirmation, **Download editable review draft** includes those suggestions and what to verify. The dashboard uses the evidence-linked PDF for submissions.
 
 ```sh
 node job-application-agent/agent.mjs cv YOUR_JOB_ID
@@ -140,7 +144,9 @@ Start the private review interface with Node.
 npm --prefix job-application-agent run review
 ```
 
-Open http://127.0.0.1:4317. The interface lists current London or UK-remote jobs and the latest live batch. It previews PDFs, shows source-to-tailored changes, prepared and standing answers, questions and employer links. Recipient approval, skip and exact-question editing use the existing locked CLI. Approval does not submit an application. Use the existing apply command to send a supported application after completing its review.
+Open http://127.0.0.1:4317. The interface lists current London or UK-remote jobs and the latest live batch. It shows prepared and standing answers, questions and employer links. After reviewing a supported application, click **Approve recipient**, then **Submit application** when you are ready to send. Use **Open employer form** when the site requires manual submission.
+
+Click **Find and prepare jobs** to search the configured sources and prepare model-written CVs for up to 15 matching roles per run. For an individual saved role, open **Review** and click **Prepare CV** or **Update CV**. Use **CV preview** to view the PDF or download the Word file, and **CV changes** to compare the original and tailored bullets. **Fictional classroom bullets** in that tab show illustrative accomplishments for the role. The application files use the evidence-linked bullets.
 
 The target list is employers.json. The live validation results are in .applications/discovery/employers.json. Run registry.mjs to validate due targets. Daily runs validate up to twelve due employers and retain discovered supported feeds. A reachable public page does not establish a London engineering team. Each record separately identifies live London vacancy evidence. Validation stops on 403 or 429 responses.
 

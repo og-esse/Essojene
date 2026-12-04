@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 import { applicationPlan, greenhousePosting, loadApplicant, reviewApplications } from './apply.mjs';
 import { answerKeys, answerValue, questionLabel } from './answers.mjs';
 import { masterEvidence, tailorCV } from './cv.mjs';
+import { hasCurrentRoleAlignment } from './cv-analysis.mjs';
 import { buildDraft } from './drafts.mjs';
 import { advertisedSalary, assess, fetchBoard, hasAiInstructions, httpsUrl, jobArrangement, jobBoardName, jobBoardPosting, normalize } from './jobs.mjs';
 
@@ -23,9 +24,9 @@ const help = `Job application agent
   import --title TITLE --company NAME --url URL --description FILE [--location LOCATION] [--apply-url URL]
   draft JOB_ID [--ai]                    Save resume bullets and a cover letter
   refresh-cvs                            Regenerate pending tailored CVs and their review packets
-  cv JOB_ID [--master FILE]               Tailor Word/PDF CVs, prioritising one readable page
+  cv JOB_ID [--master FILE] [--ai]        Tailor Word/PDF CVs, prioritising one readable page
   apply JOB_ID [JOB_ID ...]               Submit reviewed Greenhouse applications or show manual apply links
-  daily [--limit 15] [--master FILE] [--submit] [--ai]
+  daily [--limit 15] [--master FILE] [--submit] [--ai] [--ai-cv]
                                          Find roles, tailor CVs, and save the daily report
   tracker                                Export the application tracker as JSON
   review [JOB_ID ...]                    Refresh these packets and write the combined review queue
@@ -215,14 +216,14 @@ async function importJob(values) {
   return id;
 }
 
-async function aiOptions(useAI) {
+async function aiOptions(useAI, { allowCodex = false } = {}) {
   if (!useAI) return undefined;
   if (!process.env.OPENAI_API_KEY) {
     const dotenvPath = join(here, '..', 'ai-server', '.env');
     await optional(() => process.loadEnvFile(dotenvPath));
   }
   const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) throw new Error('Set OPENAI_API_KEY or configure it in ai-server/.env to use --ai.');
+  if (!apiKey && !allowCodex) throw new Error('Set OPENAI_API_KEY or configure it in ai-server/.env to use --ai.');
   return { apiKey, model: process.env.JOB_AGENT_MODEL || 'gpt-4o-mini' };
 }
 
@@ -374,25 +375,29 @@ function suitable(job, profile) {
 async function validCV(job, cv, requireReview = true) {
   if (!cv || cv.postingHash !== postingHash(job) || ![1, 2].includes(cv.pages) || !cv.pdf ||
       (requireReview && (!cv.review || !await optional(() => stat(cv.review))))) return false;
+  const review = cv.review && await optional(() => readJson(cv.review));
+  if (!hasCurrentRoleAlignment(job, review)) return false;
   const bytes = await optional(() => readFile(cv.pdf));
   if(cv.docxHash){const word=await optional(()=>readFile(cv.docx));if(!word||createHash('sha256').update(word).digest('hex')!==cv.docxHash)return false;}
   return Boolean(bytes && createHash('sha256').update(bytes).digest('hex') === cv.pdfHash);
 }
 
-async function makeCV(job, profile, source = masterCV) {
+async function makeCV(job, profile, source = masterCV, ai) {
   const master = await optional(() => readFile(source));
   if (!master) throw new Error('Add Esse_Ogbaran_Master_CV_Updated.docx or specify --master with the path to your verified Word CV.');
-  const generators = await Promise.all(['cv.mjs', 'cv-analysis.mjs', 'cv_editor.py', 'tailor-cv.py', 'render-pdf.js', 'Esse Ogbaran - Design Systems Practice CV Revised.docx'].map(file => readFile(join(here, file))));
+  const generators = await Promise.all(['cv.mjs', 'cv-analysis.mjs', 'ats-bullets.mjs', 'cv_editor.py', 'resume_coach.py', 'tailor-cv.py', 'render-pdf.js', 'Esse Ogbaran - Design Systems Practice CV Revised.docx'].map(file => readFile(join(here, file))));
   const hash = createHash('sha256').update(master);
   for (const generator of generators) hash.update(generator);
-  const fingerprint = hash.update(postingHash(job)).update(JSON.stringify([profile.name, profile.rightToWork, profile.search.skills])).digest('hex');
+  const inputFingerprint = hash.update(postingHash(job)).update(JSON.stringify([job.url, profile.name, profile.rightToWork, profile.search.skills])).digest('hex');
+  const fingerprint = createHash('sha256').update(JSON.stringify([inputFingerprint, ai?.model])).digest('hex');
   const earlier = await optional(() => readJson(jobPath(job.id, 'cv.json')));
-  if (earlier?.fingerprint === fingerprint && await validCV(job, earlier) && await optional(() => stat(earlier.docx))) return earlier;
+  const sameInput = earlier?.inputFingerprint === inputFingerprint;
+  if (sameInput && (!ai || earlier.model === ai.model) && await validCV(job, earlier) && await optional(() => stat(earlier.docx))) return earlier;
   const directory = jobPath(job.id, join('cv', fingerprint.slice(0, 12)));
-  const cv = await tailorCV(job, profile, source, directory);
+  const cv = await tailorCV(job, profile, source, directory, ai);
   const pdfHash = createHash('sha256').update(await readFile(cv.pdf)).digest('hex');
   const docxHash = createHash('sha256').update(await readFile(cv.docx)).digest('hex');
-  const record = { ...cv, createdAt: new Date().toISOString(), postingHash: postingHash(job), fingerprint, pdfHash, docxHash };
+  const record = { ...cv, createdAt: new Date().toISOString(), postingHash: postingHash(job), inputFingerprint, fingerprint, model: ai?.model, pdfHash, docxHash };
   await save(job.id, 'cv.json', JSON.stringify(record));
   return record;
 }
@@ -557,7 +562,8 @@ async function daily(profile, values, limit) {
   if (!await optional(() => stat(source))) {
     issues.push('The verified master Word CV is missing. Add Esse_Ogbaran_Master_CV_Updated.docx or use --master.');
   } else {
-    const ai = await aiOptions(values.ai).catch(error => { issues.push(error.message); return undefined; });
+    const ai = await aiOptions(values.ai || values['ai-cv'], { allowCodex: true }).catch(error => { issues.push(error.message); return undefined; });
+    if (values.ai && !ai?.apiKey) issues.push('Cover letter drafting uses local templates because OPENAI_API_KEY is missing.');
     const localApplicant = await optional(() => readJson(values.applicant ?? join(here, 'applicant.local.json'))).catch(error => {
       issues.push(`Applicant settings could not be read: ${error.message}`);
       return undefined;
@@ -571,24 +577,26 @@ async function daily(profile, values, limit) {
     const recheck = [];
     for (const { job } of pending) {
       const packet = await optional(() => readJson(jobPath(job.id, 'review.json')));
+      const cv = packet && await optional(() => readJson(jobPath(job.id, 'cv.json')));
       if (!packet) fresh.push(job);
-      else if (!(await optional(() => readJson(jobPath(job.id, 'cv.json'))))?.review ||
+      else if (!cv?.review || (values['ai-cv'] && !cv.model) ||
           JSON.stringify(packet.standing) !== JSON.stringify(standing) ||
           Date.now() - Date.parse(packet.preparedAt) >= 86_400_000 ||
           (values.submit && await approved(job, packet))) recheck.push(job);
     }
     let prepared = 0;
     for (const job of [...fresh, ...recheck]) {
-      if (prepared >= limit) break;
+      if (prepared >= limit || (values['ai-cv'] && !ai)) break;
       try {
-        const cv = await makeCV(job, profile, source);
-        if (draftingProfile.evidence.length) await saveDraft(job, draftingProfile, ai, cvDraftFile(job, cv));
+        const cv = await makeCV(job, profile, source, ai);
+        if (draftingProfile.evidence.length) await saveDraft(job, draftingProfile, values.ai && ai?.apiKey && !ai.apiUnavailable ? ai : undefined, cvDraftFile(job, cv));
         const packet = await prepareReview(job, cv, localApplicant, standing);
         prepared++;
         if (!packet.reasons.length && await approved(job, packet)) queued.push(job.id);
       } catch (error) {
         issues.push(`${job.id}: ${error.message}`);
         await flagInput(job, [error.message]);
+        if (error.providerUnavailable || (ai && [401, 403, 429].includes(error.status))) break;
       }
     }
   }
@@ -671,13 +679,13 @@ async function main() {
   }
   const commandOptions = {
     scan: [], run: ['limit', 'ai'], list: [], import: ['title', 'company', 'url', 'description', 'location', 'apply-url', 'posted-at', 'salary', 'arrangement'],
-    draft: ['ai', 'master'], apply: ['applicant', 'cover-letter', 'auto'], status: [], cv: ['master'],
-    tracker: [], annotate: ['notes', 'recruiter', 'follow-up'], daily: ['master', 'limit', 'submit', 'ai', 'applicant'],
+    draft: ['ai', 'master'], apply: ['applicant', 'cover-letter', 'auto'], status: [], cv: ['master', 'ai'],
+    tracker: [], annotate: ['notes', 'recruiter', 'follow-up'], daily: ['master', 'limit', 'submit', 'ai', 'ai-cv', 'applicant'],
     dashboard: [], discover: [], 'refresh-cvs': ['master'], review: ['applicant'], approve: [], answers: [], answer: [], 'answer-question': [], sources: [],
   };
   if (!Object.hasOwn(commandOptions, command)) throw new Error(`Unknown command ${command}. Run --help for usage.`);
   const options = Object.fromEntries(['profile', ...commandOptions[command]].map(key =>
-    [key, { type: ['ai', 'auto', 'submit', 'pdf'].includes(key) ? 'boolean' : 'string' }]));
+    [key, { type: ['ai', 'ai-cv', 'auto', 'submit', 'pdf'].includes(key) ? 'boolean' : 'string' }]));
   const { values, positionals } = parseArgs({ args, options, allowPositionals: true });
   const expected = command === 'answer-question' ? 3 : ['status', 'answer'].includes(command) ? 2 : Number(['draft', 'cv', 'annotate'].includes(command));
   if (command !== 'review' && (['apply', 'approve'].includes(command) ? !positionals.length : positionals.length !== expected)) {
@@ -713,7 +721,7 @@ async function main() {
         const oldCV = await optional(() => readJson(jobPath(job.id, 'cv.json')));
         if (!oldCV || state.status !== 'shortlisted' || state.attempted || !assess(job, profile.search).eligible) continue;
         try {
-          const cv = await makeCV(job, profile, values.master);
+          const cv = await makeCV(job, profile, values.master, await aiOptions(Boolean(oldCV.model), { allowCodex: true }));
           refreshed++;
           console.log(job.company + ' · ' + job.title + ' · ' + cv.pages + ' page(s)');
           try { await prepareReview(job, cv, applicant, standing); }
@@ -729,10 +737,11 @@ async function main() {
       break;
     }
     case 'cv': {
-      const cv = await makeCV(await savedJob(id), await loadProfile(values.profile), values.master);
+      const cv = await makeCV(await savedJob(id), await loadProfile(values.profile), values.master, await aiOptions(values.ai, { allowCodex: true }));
       console.log(`Word CV saved at ${cv.docx}`);
       console.log(`${cv.pages}-page PDF saved at ${cv.pdf}`);
       console.log(`Role and evidence review saved at ${cv.review}`);
+      if (cv.claimDraft) console.log(`Review draft with proposed claims saved at ${cv.claimDraft}`);
       break;
     }
     case 'annotate': {
