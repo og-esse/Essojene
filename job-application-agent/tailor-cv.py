@@ -251,6 +251,12 @@ def build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms):
 
     if not summary or not degree or not employment or not skills:
         raise ValueError('The master CV needs summary, technical skills, employment and degree sections for concise tailoring.')
+    for record in settings.get('supplementary', []):
+        role = employment.get(record['employment'])
+        if role is None or not role['records']:
+            continue
+        role['records'].append({'node': role['records'][0]['node'], 'text': record['text'],
+                                'context': record.get('project') or record['employment'], 'owner': record['employment']})
     compact = settings['compact']
     extra = settings.get('extra', 0)
     focus = settings['focus']
@@ -347,7 +353,8 @@ def build_concise_cv(doc, body, paragraphs, bullet_ids, settings, terms):
         for record, final, generated in bullets:
             node = append(record['node'])
             write_runs(node, emphasise(final, terms))
-            rewrites.append({'source': record['text'], 'final': paragraph_text(node).strip(), 'generated': generated})
+            rewrites.append({'source': record['text'], 'support': rewrite(record['text'].lstrip('•▪◦ ')),
+                             'final': paragraph_text(node).strip(), 'generated': generated})
             selections.append({'employment': record['owner'], 'context': record['context'], 'source': record['text']})
 
     for heading, bullets in selected_jobs:
@@ -406,6 +413,7 @@ def extract_evidence(source, experience_only=False):
         bullet_ids = bullet_numbers(master)
         preceding = ''
         section = ''
+        employment = ''
         records = []
         for paragraph in elements(document, 'p'):
             text = paragraph_text(paragraph).strip()
@@ -416,15 +424,21 @@ def extract_evidence(source, experience_only=False):
                 if level == 1:
                     section = heading_marker(paragraph)
                     preceding = ''
+                    employment = ''
                 if section not in {'experience', 'projects'}:
                     continue
+                if section == 'experience' and level == 2:
+                    employment = text
             if is_bullet(paragraph, bullet_ids):
                 bullet = text.lstrip('•▪◦ ')
                 if bullet.startswith(('Improved the customer journey, increasing engagement', 'Designed and shipped interactive applications and games')):
                     continue
                 if len(bullet.split()) >= 6 and not re.search(r'@|https?://', bullet):
                     role = preceding if preceding and len(preceding) <= 150 and not re.search(r'@|https?://', preceding) else 'Master CV'
-                    records.append({'role': role, 'text': rewrite(bullet)})
+                    record = {'role': role, 'text': rewrite(bullet)}
+                    if experience_only:
+                        record.update({'employment': employment, 'project': preceding, 'original': bullet})
+                    records.append(record)
             elif not experience_only or level in {2, 3}:
                 preceding = text
         return records
@@ -561,7 +575,10 @@ def tailor(source, output, settings):
         exported_paragraphs = set(final_text.splitlines())
         if any(item['final'].replace('—', '–') not in exported_paragraphs for item in rewrites):
             raise ValueError('A selected resume bullet is missing from the formatted Word document.')
-        print(json.dumps({**selection, 'hyperlinks': hyperlinks, 'rewrites': rewrites, 'text': '\n'.join(source_texts(elements(body, 'p'))),
+        ats_layout = {'singleColumn': all(p.getAttributeNS(WORD, 'num') in {'', '1'} for p in elements(body, 'cols')),
+                      'tables': len(elements(body, 'tbl')), 'graphics': len(elements(body, 'drawing')) + len(elements(body, 'pict')),
+                      'hiddenText': len(elements(body, 'vanish')), 'font': 'Sylfaen' if 'Sylfaen' in doc.toxml() else ''}
+        print(json.dumps({**selection, 'hyperlinks': hyperlinks, 'rewrites': rewrites, 'text': final_text, 'atsLayout': ats_layout,
                           'bullets': source_texts([node for node in elements(body, 'p') if is_bullet(node, bullet_ids)])}))
 
 

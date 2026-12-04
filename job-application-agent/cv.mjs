@@ -1,10 +1,12 @@
 import { spawn } from 'node:child_process';
 import { basename, extname, join, resolve } from 'node:path';
-import { mkdir, mkdtemp, rename, rm, stat, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { hasAiInstructions, mentions } from './jobs.mjs';
 import { analyseRole, classifyRole, operationsFocus, requirementCoverage, reviewLanguage, validateRoleAlignment } from './cv-analysis.mjs';
 import { createATSBullets } from './ats-bullets.mjs';
+import { buildExperienceBank, evidenceTerms } from './cv-evidence.mjs';
+import { evaluateQuality, factualFailures, qualityConfig, reviewLayout } from './cv-quality.mjs';
 
 const engine = fileURLToPath(new URL('./tailor-cv.py', import.meta.url));
 const formatTemplate = fileURLToPath(new URL('./Esse Ogbaran - Design Systems Practice CV Revised.docx', import.meta.url));
@@ -28,6 +30,11 @@ export async function masterEvidence(source, profile, { experienceOnly = false }
   const records = JSON.parse(await run('python3', ['-B', engine, '--extract', resolve(source), ...flags]));
   return records.map((record, index) => ({ ...record, id: `master-${index + 1}`,
     skills: profile.search.skills.filter(term => mentions(record.text, term)) }));
+}
+
+export async function experienceBank(source, profile) {
+  const records = await masterEvidence(source, profile, { experienceOnly: true });
+  return buildExperienceBank(records, profile);
 }
 
 function filenamePart(value) {
@@ -88,7 +95,7 @@ async function officeBinary() {
   return 'soffice';
 }
 
-export async function tailorCV(job, profile, master, directory, ai) {
+export async function tailorCV(job, profile, master, directory, ai, bank) {
   const source = resolve(master);
   if (extname(source).toLowerCase() !== '.docx') throw new Error('Use the verified master Word CV (.docx).');
   try {
@@ -105,7 +112,7 @@ export async function tailorCV(job, profile, master, directory, ai) {
   const pdfPath = join(directory, `${name}.pdf`);
   const focus = classifyRole(job);
   const operational = operationsFocus.includes(focus);
-  const analysis = analyseRole(job, [...profile.search.skills, ...infrastructureTerms, 'Playwright', 'Figma', 'Stripe',
+  const analysis = analyseRole(job, [...profile.search.skills, ...evidenceTerms, ...infrastructureTerms, 'C', 'Scala', 'Envoy', 'Playwright', 'Figma', 'Stripe',
     'OAuth2', 'JWT', 'FastAPI', 'MCP', 'LLM', 'LLM evaluation', 'PostgreSQL', 'design tokens', 'state management', 'CI/CD'], focus);
   const focusTerms = {
     software: ['Python', 'Java', 'TypeScript', 'REST APIs', 'automated testing', 'CI/CD'],
@@ -113,11 +120,13 @@ export async function tailorCV(job, profile, master, directory, ai) {
     react: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'design systems', 'components', 'Storybook', 'performance', 'accessibility', 'Jest', 'Cypress'],
     angular: ['Angular', 'TypeScript', 'NgRx', 'RxJS', 'Jest', 'Cypress'],
     design: ['React', 'Angular', 'Storybook', 'accessibility', 'design systems', 'components', 'design tokens'],
-    fullstack: ['Java', 'Spring Boot', 'Node.js', 'Python', 'REST APIs', 'GraphQL', 'MongoDB', 'microservices'],
-    backend: ['Java', 'Spring Boot', 'REST APIs', 'microservices', 'Kafka', 'Node.js', 'Python', 'MongoDB', 'GraphQL', 'Mockito', 'WireMock', 'JaCoCo'],
-    ai: ['AI-assisted', 'AI-assisted engineering', 'agentic workflows', 'MCP', 'LLM', 'AI-DLC', 'Codex', 'prompt', 'automation', 'Python'],
+    fullstack: ['Java', 'Spring Boot', 'Node.js', 'React', 'Angular', 'TypeScript', 'REST APIs', 'GraphQL', 'MongoDB', 'microservices'],
+    product: ['customer outcomes', 'onboarding', 'conversion', 'experimentation', 'customer journeys', 'product', 'TypeScript', 'REST APIs', 'GraphQL', 'ownership'],
+    backend: ['Java', 'Spring Boot', 'REST APIs', 'microservices', 'Kafka', 'MongoDB', 'GraphQL', 'resilience', 'retries', 'distributed systems', 'customer outcomes', 'banking', 'contract-first', 'observability', 'Mockito', 'WireMock', 'JaCoCo'],
+    ai: ['model serving', 'FastAPI', 'MCP', 'LLM', 'LLM evaluation', 'CI evaluation gates', 'Pydantic', 'Python', 'automated testing'],
+    'applied-ai': ['debugging', 'customer outcomes', 'model serving', 'AI-assisted development', 'LLM evaluation', 'CI evaluation gates', 'MCP', 'FastAPI', 'Python', 'workflow automation'],
   }[focus] ?? infrastructureTerms;
-  const terms = Object.fromEntries(profile.search.skills.filter(term => mentions(`${job.title}\n${job.description}`, term))
+  const terms = Object.fromEntries(profile.search.skills.filter(term => mentions(`${job.title}\n${job.description}`, term) && !analysis.teachableTechnologies.includes(term))
     .map(term => [term, mentions(job.title, term) ? 4 : 1]));
   for (const term of focusTerms) terms[term] = (terms[term] ?? 0) + 2;
   for (const term of analysis.essential) terms[term] = (terms[term] ?? 0) + 5;
@@ -127,10 +136,13 @@ export async function tailorCV(job, profile, master, directory, ai) {
   }
   const posting = { url: job.url, title: job.title, description: job.description,
     focus, essential: analysis.essentialRequirements, desirable: analysis.desirableRequirements, responsibilities: analysis.responsibilities };
-  const evidence = await masterEvidence(source, profile, { experienceOnly: true });
-  const generated = ai ? await createATSBullets(posting, evidence, ai) : undefined;
+  const evidence = bank ?? await experienceBank(source, profile);
+  const config = qualityConfig(profile.cvQuality);
+  const generated = ai ? await createATSBullets(posting, evidence.map(item => ({ id: item.id, role: item.role, text: item.text, skills: item.technologies })), ai) : undefined;
   const generatedBullets = generated?.bullets;
   const settings = { formatTemplate, focus, theme: analysis.theme, terms, posting, generatedBullets, operational,
+    seniority: analysis.seniority,
+    supplementary: evidence.filter(item => item.supplementary).map(({ employment, project, text }) => ({ employment, project, text })),
     quantitative: /\b(?:quantitative|quant developer|model serving|machine learning|data scientist)\b/i.test(job.title),
     rightToWork: profile.rightToWork ?? '' };
   await mkdir(directory, { recursive: true, mode: 0o700 });

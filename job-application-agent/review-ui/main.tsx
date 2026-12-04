@@ -51,6 +51,9 @@ function Dashboard() {
   }, [activeId]);
   const rows = data?.rows ?? [];
   const running = data?.operations.find(operation => operation.status === 'running');
+  const batchProgress = running?.action === 'prepare'
+    ? running.output.split('\n').findLast(line => /^(Checking configured employer sources|Searching job boards|Preparing )/.test(line))
+    : undefined;
   const busy = requesting || Boolean(running);
   const picked = rows.filter(row => selected.includes(row.job.id));
   const visible = rows.filter(row => {
@@ -105,7 +108,7 @@ function Dashboard() {
         ].map(item => <button key={item.label} className="stat" onClick={() => setFilter(item.filter)}><span>{item.label}</span><strong>{item.value}</strong><small>{item.detail}</small></button>)}
       </div>
       {error && <div className="alert" role="alert">{error}</div>}
-      {data.operations.length > 0 && <div className="operation" role="status"><strong>{running ? (running.action === 'prepare-cv' ? 'ATS coach is preparing your CV…' : `Agent running · ${running.action}`) : `Last operation · ${data.operations.at(-1)?.status}`}</strong><details><summary>View agent activity</summary><pre>{(running ?? data.operations.at(-1))?.output || 'Starting…'}</pre></details></div>}
+      {data.operations.length > 0 && <div className="operation" role="status"><strong>{batchProgress ?? (running ? (running.action === 'prepare-cv' ? 'ATS coach is preparing your CV…' : `Agent running · ${running.action}`) : `Last operation · ${data.operations.at(-1)?.status}`)}</strong><details><summary>View agent activity</summary><pre>{(running ?? data.operations.at(-1))?.output || 'Starting…'}</pre></details></div>}
       <section className="queue"><div className="queue-heading"><div><h2>Application review queue</h2><span>{visible.length} applications</span></div><div className="toolbar"><input aria-label="Search applications" placeholder="Search company or role" value={query} onChange={event => setQuery(event.target.value)}/><select aria-label="Application stage" value={filter} onChange={event => setFilter(event.target.value)}>{['All applications', 'Latest batch', 'Ready to submit', 'Discovered', 'Awaiting review', 'Needs input', 'Approved', 'Submitted', 'Unconfirmed', 'Rejected', 'Interview', 'Offer', 'Skipped', 'Failed'].map(value => <option key={value}>{value}</option>)}</select></div></div>
         {selected.length > 0 && <div className="bulk"><span>{selected.length} selected</span><button disabled={busy} onClick={() => void action('approve', selected)}>Approve recipients</button><button className="primary" disabled={busy || !picked.length || picked.some(row => !row.canSubmit)} onClick={() => setPendingSend(picked)}>Submit selected</button><button disabled={busy} onClick={() => void action('refresh', selected)}>Refresh</button><button className="text-button" onClick={() => setSelected([])}>Clear</button></div>}
         <div className="table-scroll"><table><thead><tr><th><input type="checkbox" aria-label="Select visible applications" checked={visible.length > 0 && visible.every(row => selected.includes(row.job.id))} onChange={event => setSelected(event.target.checked ? visible.map(row => row.job.id) : [])}/></th><th>Company & role</th><th>Location</th><th>Technical alignment</th><th>Status</th><th/></tr></thead><tbody>

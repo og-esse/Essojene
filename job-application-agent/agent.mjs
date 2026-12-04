@@ -541,10 +541,12 @@ const reportDay = date => new Intl.DateTimeFormat('sv-SE', { timeZone: process.e
 
 async function daily(profile, values, limit) {
   const issues = [];
+  console.log('Checking configured employer sources…');
   try { await validateRegistry({limit:12}); } catch(error) { issues.push('Registry validation: '+error.message); }
   const date = reportDay(Date.now());
   let scanned = [];
   try {
+    console.log('Searching job boards…');
     scanned = await scan(profile, issues);
   } catch (error) {
     issues.push(error.message);
@@ -588,6 +590,7 @@ async function daily(profile, values, limit) {
     for (const job of [...fresh, ...recheck]) {
       if (prepared >= limit || (values['ai-cv'] && !ai)) break;
       try {
+        console.log(`Preparing ${job.title} at ${job.company} (${prepared}/${limit} complete)…`);
         const cv = await makeCV(job, profile, source, ai);
         if (draftingProfile.evidence.length) await saveDraft(job, draftingProfile, values.ai && ai?.apiKey && !ai.apiUnavailable ? ai : undefined, cvDraftFile(job, cv));
         const packet = await prepareReview(job, cv, localApplicant, standing);
